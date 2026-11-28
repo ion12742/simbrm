@@ -1,0 +1,87 @@
+# Mission 6: cut in the right place with User Origin. Origins: [FL+]
+# fab lab advanced guide (User Origin = point set with Origin on the panel, Job Origin in
+# LightBurn). At the Fab Lab, the rule is Absolute Coords; this mission shows the other way
+# of placing a job. Assumed: the drawing arrives with its bottom-left corner (on screen) on
+# the origin (Job Origin at the bottom left in LightBurn); it goes up on screen from the
+# origin. Scoring assumed.
+id: user_origin
+title:
+  fr: "Mission 6 : User Origin, découper au bon endroit"
+  en: "Mission 6: User Origin, cut in the right place"
+exam_title:  # neutral in the exam
+  fr: "Mission 6 : découper au bon endroit"
+  en: "Mission 6: cut in the right place"
+source: "[FL+] guide avancé du fab lab (origines) ; placement du dessin supposé"
+instructions:
+  fr: |
+    La machine est allumée, la référence est faite, un carré de 50 mm en « User Origin » est chargé.
+    Une plaque de contreplaqué de 3,5 mm est posée loin du zéro de la machine.
+    Le carré sera découpé à partir du point d'origine que vous allez poser : c'est son coin
+    bas-gauche (à l'écran), le carré monte et va vers la droite depuis ce point.
+    1. Avec les flèches, amener la tête au-dessus de la plaque, assez loin de ses bords haut
+       et droit pour que tout le carré y tienne.
+    2. Touche Origin : l'origine du travail est posée à la position de la tête.
+    3. Z−, Focus, Enter (autofocus), puis Frame : vérifier que le cadre tient sur la plaque.
+    4. Start, et laisser la découpe finir. Si vous reposez l'origine, refaites le Frame.
+    La liste « Avant d'envoyer » marque ✗ Start From : c'est normal ici ; au Fab Lab, on reste
+    en Absolute Coords.
+    Cliquez enfin sur « Terminer et corriger ».
+  en: |
+    The machine is on, the homing is done, a 50 mm square in “User Origin” is loaded.
+    A 3.5 mm plywood sheet is placed far from the machine zero.
+    The square will be cut from the origin point you are going to set: it is its bottom-left
+    corner (on the screen); the square goes up and to the right from this point.
+    1. With the arrows, bring the head above the sheet, far enough from its top and right
+       edges for the whole square to fit.
+    2. Origin key: the job origin is set at the head position.
+    3. Z−, Focus, Enter (autofocus), then Frame: check that the frame fits on the sheet.
+    4. Start, and let the cut finish. If you set the origin again, do the Frame again.
+    The “Before sending” list marks ✗ Start From: this is normal here; at the Fab Lab, we stay
+    in Absolute Coords.
+    Finally, click “Finish and grade”.
+exam_instructions:
+  fr: "Découpez le carré (travail en User Origin) entièrement sur la plaque, en suivant la procédure du Fab Lab. L'origine que vous posez est le coin bas-gauche du carré."
+  en: "Cut the square (job in User Origin) entirely on the sheet, following the Fab Lab procedure. The origin you set is the bottom-left corner of the square."
+start:
+  power: on
+  homed: true
+  job: square_50mm.rd
+  start_from: user_origin
+  material: plywood_3_5
+  sheet_corner: [400, 300]  # assumed: 600 × 400 mm sheet, far from zero
+  settings:
+    0: {speed: 40, power_max: 95, power_min: 60}
+expected:
+  - id: on_the_sheet
+    kind: cut_on_sheet
+    points: 6
+    correction:
+      fr: "Le carré doit être découpé sur la plaque : poser l'origine (Origin) avec la tête au-dessus de la plaque, puis vérifier par Frame."
+      en: "The square must be cut on the sheet: set the origin (Origin) with the head above the sheet, then check with Frame."
+  - id: order
+    kind: actions_in_order
+    actions: ["jog", "set_origin", "frame_done", "start run", "job_done"]
+    points: 2
+    correction:
+      fr: "Dans l'ordre : flèches, Origin, Frame complet, puis Start, et laisser finir."
+      en: "In order: arrows, Origin, complete Frame, then Start, and let it finish."
+  - id: frame_after_origin
+    kind: frame_after_origin
+    points: 2
+    correction:
+      fr: "Une origine reposée demande un nouveau Frame avant Start."
+      en: "An origin set again requires a new Frame before Start."
+  - id: never_without_autofocus
+    kind: never
+    action: "start run no_focus"
+    after: "start run"
+    points: 2
+    correction:
+      fr: "Ne jamais lancer une découpe sans autofocus."
+      en: "Never start a cut without autofocus."
+  - id: no_refusal
+    kind: no_refusal
+    points: 1
+    correction:
+      fr: "La machine a refusé une action : suivre la procédure dans l'ordre."
+      en: "The machine refused an action: follow the procedure in order."

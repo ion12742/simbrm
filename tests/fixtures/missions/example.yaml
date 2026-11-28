@@ -1,0 +1,37 @@
+# Example mission for the engine tests; not a real mission.
+id: example
+title: "Allumer et faire la référence"
+source: "[FL] fab lab training guide §4"
+instructions: |
+  Mettre les clés et l'interrupteur sur « on », appuyer sur le bouton reset n° 2,
+  puis faire la prise de référence (Reset, Enter).
+start:
+  power: off
+  switches: off
+expected:
+  - id: order
+    kind: actions_in_order
+    actions:
+      - "set_switch key_1 on"
+      - "set_switch key_3 on"
+      - "set_switch switch_4 on"
+      - "press_power_button"
+      - "press_reset"
+      - "press_enter reference"
+    points: 4
+    correction: "Ordre du Fab Lab : clé n° 1, clé n° 3, interrupteur n° 4, reset n° 2, Reset, Enter."
+  - id: ready
+    kind: state
+    value: READY
+    points: 3
+    correction: "La machine doit finir prête (référence faite)."
+  - id: chiller
+    kind: attribute
+    name: peripherals.chiller
+    value: true
+    points: 1
+    correction: "Le refroidisseur doit rester allumé."
+  - id: no_refusal
+    kind: no_refusal
+    points: 2
+    correction: "Une action a été refusée : relire la procédure avant d'appuyer."

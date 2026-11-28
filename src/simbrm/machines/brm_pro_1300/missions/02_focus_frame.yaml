@@ -1,0 +1,87 @@
+# Mission 2: autofocus and Frame before cutting, following the fab lab procedure
+# ([FL] fab lab training guide §4). Scoring assumed.
+# "Place the head above the material": the sheet lies next to the head (corner at
+# (90, 90)); after homing, the head is at zero, above empty space: autofocus is refused
+# there. The head must first be brought over the sheet (arrow keys).
+# Known limit: another job loaded after the Frame is not detected (the Frame counts).
+# Frame: only the panel key is simulated (framing sent by LightBurn is not).
+# Instructions: one sentence or list item per line (the panel keeps the line breaks).
+id: focus_frame
+title:
+  fr: "Mission 2 : autofocus et Frame avant la découpe"
+  en: "Mission 2: autofocus and Frame before cutting"
+exam_title:  # neutral in the exam
+  fr: "Mission 2 : découper le travail chargé"
+  en: "Mission 2: cut the loaded job"
+source: "[FL] guide de formation du fab lab §4 (autofocus, Frame avant de découper)"
+instructions:
+  fr: |
+    La machine est allumée, la référence est faite, le travail « carré de 50 mm » est chargé.
+    Avant de découper, faites comme au Fab Lab :
+    1. descendre un peu le lit (Z−) ;
+    2. placer la tête au-dessus du matériau (sinon, l'autofocus est refusé) ;
+    3. autofocus : Focus puis Enter ;
+    4. touche Frame du panneau, et la laisser aller jusqu'au bout (la tête fait le tour du dessin) ;
+    5. Start, et laisser la découpe aller jusqu'au bout.
+    Cliquez enfin sur « Terminer et corriger ».
+  en: |
+    The machine is on, the homing is done, the “50 mm square” job is loaded.
+    Before cutting, do as at the Fab Lab:
+    1. lower the bed a little (Z−);
+    2. place the head above the material (otherwise the autofocus is refused);
+    3. autofocus: Focus then Enter;
+    4. Frame key on the panel, and let it run to the end (the head goes around the drawing);
+    5. Start, and let the cut run to the end.
+    Finally, click “Finish and grade”.
+exam_instructions:
+  fr: "Découpez le travail chargé en suivant la procédure du Fab Lab."
+  en: "Cut the loaded job following the Fab Lab procedure."
+start:
+  power: on
+  homed: true
+  job: square_50mm.rd
+  material: plywood_3_5
+  sheet_corner: [90, 90]  # assumed: sheet next to the head, under the square
+expected:
+  - id: bed_lowered
+    kind: actions_in_order
+    actions: ["jog_z down", "press_focus", "press_enter focus"]
+    points: 2
+    correction:
+      fr: "Avant l'autofocus, descendre un peu le lit avec Z− (procédure du Fab Lab)."
+      en: "Before the autofocus, lower the bed a little with Z− (Fab Lab procedure)."
+  - id: autofocus_before_start
+    kind: actions_in_order
+    actions: ["press_enter focus", "start run focus"]
+    points: 2
+    correction:
+      fr: "L'autofocus (Focus puis Enter) est obligatoire avant de lancer la découpe."
+      en: "The autofocus (Focus then Enter) is required before starting the cut."
+  - id: frame_before_start
+    kind: actions_in_order
+    actions: ["frame_done", "start run"]
+    points: 4
+    correction:
+      fr: "Faire un Frame complet avant Start : il montre où la tête va découper."
+      en: "Do a complete Frame before Start: it shows where the head will cut."
+  - id: cut_finished
+    kind: action_done
+    action: job_done
+    points: 3
+    correction:
+      fr: "La découpe doit aller jusqu'au bout (ne pas l'arrêter)."
+      en: "The cut must run to the end (do not stop it)."
+  - id: never_without_autofocus
+    kind: never
+    action: "start run no_focus"
+    after: "start run"
+    points: 3
+    correction:
+      fr: "Ne jamais lancer une découpe sans autofocus ; ne plus bouger le lit après l'autofocus, sinon il est à refaire."
+      en: "Never start a cut without autofocus; do not move the bed after the autofocus, otherwise it must be done again."
+  - id: no_refusal
+    kind: no_refusal
+    points: 1
+    correction:
+      fr: "La machine a refusé une action : suivre la procédure dans l'ordre."
+      en: "The machine refused an action: follow the procedure in order."

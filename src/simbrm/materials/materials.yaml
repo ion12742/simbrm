@@ -1,0 +1,103 @@
+# BRM data licence. The settings marked "bibliothèque BRM" (material mdf_3: about 47 mm/s at 90 %
+# and at 100 %, indicative values) come from the BRM material library for LightBurn (.clb), by
+# BRM, licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0,
+# https://creativecommons.org/licenses/by-nc/4.0/): non-commercial use only, with attribution.
+# Provided as is, without warranty. Changes: these settings are used as reference tests; the
+# thresholds next to them are derived by this simulator, not given by BRM. The settings marked
+# "fiche de réglages du projet BRM" come from BRM project settings sheets (not included),
+# not from that library.
+#
+# Cutting materials and their thresholds, for the material model.
+#
+# Energy per millimetre (J/mm) = tube power (W) × percentage / speed (mm/s).
+# Example, 150 W tube at 85 % and 60 mm/s: 150 × 0.85 / 60 = 2.125 J/mm.
+#
+# For each material and each thickness:
+#   through_j_per_mm : energy from which the cut goes through;
+#   burn_j_per_mm    : energy from which the edges burn (too much energy);
+#   min_power_percent : power below which the cut never goes through
+#                       (assumed: 15 %);
+#   kerf_mm           : width of material removed by the beam (optional);
+#   engrave_mark_j_per_mm2, engrave_burn_j_per_mm2 : Fill engraving (optional).
+#     Energy per area (J/mm²) = energy per millimetre / interval between the lines (mm).
+#     Below "mark": barely marked; from "burn": burnt engraving.
+#     Example, light engraving of the sample: 150 W × 20 % / 300 mm/s / 0.1 mm = 1 J/mm².
+#     Assumed: air assist does not count when engraving; successive engravings not added up.
+# All values are "assumed", except the measurements and reference settings quoted in
+# "tests": the threshold is chosen so that the model finds each of them again.
+# Name ("name"): {fr: …, en: …}, or a single text, the same in both languages.
+#
+# Tests ("tests"): cut → through (and burnt, optional: burnt edges or not);
+# Fill engraving → interval_mm and engraved (true: engraved, neither barely marked nor burnt).
+# Real BRM settings, from the BRM project settings sheets (not included). These are settings that
+# give a good result on a 150 W BRM: "goes through without burning" or "engraved" (assumed
+# result: the sheet gives the setting, not a measurement).
+
+materials:
+  - id: plywood_3_5
+    name: {fr: "contreplaqué", en: "plywood"}
+    thickness_mm: 3.5
+    # Assumed: between 2.125 J/mm (not through) and 3.5625 J/mm (through), real BRM tests.
+    through_j_per_mm: 2.8
+    burn_j_per_mm: 7.0  # assumed (no measurement)
+    min_power_percent: 15  # assumed
+    kerf_mm: 0.2  # assumed (no measurement): to be replaced by a real kerf comb test
+    engrave_mark_j_per_mm2: 0.4  # assumed (no measurement)
+    engrave_burn_j_per_mm2: 4.0  # assumed (no measurement)
+    tests:
+      - {speed_mm_s: 60, power_percent: 85, through: false, source: "essai à la BRM, 10/11/2026"}
+      - {speed_mm_s: 40, power_percent: 95, through: true, source: "essai à la BRM, 10/11/2026"}
+
+  - id: mdf_3
+    name: "MDF"
+    thickness_mm: 3
+    # Assumed: the BRM library gives about 47 mm/s at 90-100 % (indicative value), i.e.
+    # 2.87 to 3.19 J/mm. This is a working setting, not a threshold: the real threshold is
+    # probably lower; 2.8 is taken for lack of a measurement.
+    through_j_per_mm: 2.8
+    burn_j_per_mm: 7.0  # assumed (no measurement)
+    min_power_percent: 15  # assumed
+    kerf_mm: 0.2  # assumed (no measurement): to be replaced by a real kerf comb test
+    engrave_mark_j_per_mm2: 0.4  # assumed (no measurement)
+    engrave_burn_j_per_mm2: 4.0  # assumed (no measurement)
+    tests:
+      - {speed_mm_s: 47, power_percent: 90, through: true, source: "bibliothèque BRM, valeur indicative"}
+      - {speed_mm_s: 47, power_percent: 100, through: true, source: "bibliothèque BRM, valeur indicative"}
+      # 150 × 0.60 / 20 = 4.5 J/mm: goes through, below the "burn" threshold (7.0).
+      # Coated MDF of the sheet treated as MDF (assumed).
+      - {speed_mm_s: 20, power_percent: 60, through: true, burnt: false, source: "fiche de réglages du projet BRM (non fournie), Tower Bridge : MDF enduit 3 mm, 20 mm/s, 60 % (BRM Pro 1600 150 W)"}
+
+  - id: abs_engraving
+    # Assumed thickness (not given by the sheet): 1.5 mm; the name says so, because it is
+    # shown with the thickness (« … supposée 1,5 mm »).
+    name: {fr: "plaque de gravure ABS, épaisseur supposée", en: "ABS engraving sheet, assumed thickness"}
+    thickness_mm: 1.5
+    # Assumed: the BRM 15 years sheet cuts the outline at 20 mm/s, 85 % (6.375 J/mm, real
+    # file tests/fixtures/real/brm_15_years_engraving.rd); thresholds taken on either side.
+    through_j_per_mm: 4.0
+    burn_j_per_mm: 10.0
+    min_power_percent: 15  # assumed
+    kerf_mm: 0.2  # assumed (no measurement)
+    # Engraving: 150 × 0.20 / 600 / 0.04 = 1.25 J/mm² gives "engraved" (sheet); thresholds
+    # assumed. Sheet: engraved without the nozzle; in that case, air above 2.7 bar to protect
+    # the lens (not simulated).
+    engrave_mark_j_per_mm2: 0.5
+    engrave_burn_j_per_mm2: 3.0
+    tests:
+      - {speed_mm_s: 600, power_percent: 20, interval_mm: 0.04, engraved: true, source: "fiche de réglages du projet BRM (non fournie), BRM 15 ans : plaque de gravure ABS, 600 mm/s, 20 %, intervalle 0,04"}
+      - {speed_mm_s: 20, power_percent: 85, through: true, burnt: false, source: "fichier BRM 15 ans de BRM : calque Line du contour, 20 mm/s, 85 %"}
+
+  - id: wood_4
+    name: {fr: "bois", en: "wood"}
+    thickness_mm: 4
+    # Assumed cutting thresholds (no measurement), a little above 3.5 mm plywood.
+    through_j_per_mm: 3.2
+    burn_j_per_mm: 8.0
+    min_power_percent: 15  # assumed
+    kerf_mm: 0.2  # assumed (no measurement)
+    # Engraving: 150 × 0.15 / 500 / 0.1 = 0.45 J/mm² gives "engraved" (sheet); interval of
+    # 0.1 mm assumed (the sheet does not give it); thresholds assumed.
+    engrave_mark_j_per_mm2: 0.3
+    engrave_burn_j_per_mm2: 3.0
+    tests:
+      - {speed_mm_s: 500, power_percent: 15, interval_mm: 0.1, engraved: true, source: "fiche de réglages du projet BRM « dog-engraving » (non fournie) (gravure seule) : bois 4 mm, 500 mm/s, 15 % ; intervalle supposé"}

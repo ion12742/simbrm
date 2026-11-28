@@ -1,0 +1,84 @@
+# Mission 1: power on the BRM and home it, following the fab lab procedure
+# ([FL] fab lab training guide §4). Scoring assumed.
+# Step 1 of the procedure (scanning the box, access to the Fab Lab) is not simulated.
+# Instructions: one sentence or list item per line (the panel keeps the line breaks).
+# Assumed start (teaching choice, not in §4): emergency stop pressed, so that the student
+# does step 2 of the procedure.
+# Assumed: any refused action costs the "no refusal" points, even with the machine off
+# (panel key, job opened or sent by LightBurn).
+id: power_on
+title:
+  fr: "Mission 1 : allumer la machine et faire la prise de référence"
+  en: "Mission 1: switch on the machine and do the homing"
+exam_title:  # neutral in the exam
+  fr: "Mission 1 : mettre la machine en service"
+  en: "Mission 1: start up the machine"
+source: "[FL] guide de formation du fab lab §4 (allumage, prise de référence)"
+instructions:
+  fr: |
+    La machine est éteinte, l'arrêt d'urgence est enfoncé, les clés et l'interrupteur sont sur « off ».
+    Allumez-la comme au Fab Lab, avec le panneau d'allumage (côté droit) :
+    1. déverrouiller l'arrêt d'urgence ;
+    2. clé n° 1 sur « on » ;
+    3. clé n° 3 et interrupteur n° 4 sur « on » ;
+    4. bouton reset n° 2.
+    Faites ensuite la prise de référence sur le panneau de la machine (deux touches).
+    Cliquez enfin sur « Terminer et corriger ».
+  en: |
+    The machine is off, the emergency stop is pressed, the key switches and the switch are “off”.
+    Switch it on as at the Fab Lab, with the power-on controls of the side panel (right side):
+    1. release the emergency stop;
+    2. key switch no. 1 to “on”;
+    3. key switch no. 3 and switch no. 4 to “on”;
+    4. reset button no. 2.
+    Then do the homing on the machine panel (two keys).
+    Finally, click “Finish and grade”.
+exam_instructions:
+  fr: "Allumez la machine comme au Fab Lab, puis faites la prise de référence."
+  en: "Switch on the machine as at the Fab Lab, then do the homing."
+start:
+  power: off
+  switches: off
+  emergency_stop: on
+expected:
+  - id: emergency_stop
+    kind: actions_in_order
+    actions: ["release_emergency_stop", "set_switch key_1 on", "press_power_button"]
+    points: 3
+    correction:
+      fr: "Déverrouiller d'abord l'arrêt d'urgence (un quart de tour), avant la clé n° 1 (étape 2 du Fab Lab)."
+      en: "Release the emergency stop first (a quarter turn), before key switch no. 1 (Fab Lab step 2)."
+  - id: key_1_before_key_3
+    kind: actions_in_order
+    actions: ["set_switch key_1 on", "set_switch key_3 on"]
+    points: 2
+    correction:
+      fr: "La clé n° 1 se tourne avant la clé n° 3 (procédure du Fab Lab)."
+      en: "Key switch no. 1 is turned before key switch no. 3 (Fab Lab procedure)."
+  - id: key_1_before_switch_4
+    kind: actions_in_order
+    actions: ["set_switch key_1 on", "set_switch switch_4 on"]
+    points: 2
+    correction:
+      fr: "La clé n° 1 se tourne avant l'interrupteur n° 4 (procédure du Fab Lab)."
+      en: "Key switch no. 1 is turned before switch no. 4 (Fab Lab procedure)."
+  - id: reference
+    kind: actions_in_order
+    actions: ["press_power_button", "press_reset", "press_enter reference"]
+    points: 3
+    correction:
+      fr: "Après l'allumage, la prise de référence se fait par Reset puis Enter."
+      en: "After power-on, the homing is done with Reset then Enter."
+  - id: ready
+    kind: state
+    value: READY
+    points: 3
+    correction:
+      fr: "À la fin, la machine doit être prête : allumée, référence faite, rien en cours."
+      en: "At the end, the machine must be ready: on, homed, nothing running."
+  - id: no_refusal
+    kind: no_refusal
+    points: 2
+    correction:
+      fr: "La machine a refusé une action : suivre la procédure dans l'ordre."
+      en: "The machine refused an action: follow the procedure in order."

@@ -1,0 +1,87 @@
+# Mission 7: cut a real BRM project, the Tower Bridge, with the settings of its sheet (BRM project
+# settings sheet, not included: coated MDF 3 mm, 20 mm/s, 60 %, given for a BRM Pro 1600 150 W;
+# assumed valid on the Pro 1300, same 150 W tube). Job in Absolute Coords, sheet placed under the
+# drawing: no "on the sheet" expectation (it would be met automatically). Real file saved by
+# LightBurn (machines/brm_pro_1300/projects). The extraction is open at the top at start (a mistake
+# to correct): cutting extracts through the low outlet (BRM installation manual). 880 × 620 mm sheet
+# under the drawing (assumed). Scoring assumed.
+id: tower_bridge
+title:
+  fr: "Mission 7 : découper le Tower Bridge de BRM dans du MDF 3 mm"
+  en: "Mission 7: cut the BRM Tower Bridge in 3 mm MDF"
+exam_title:
+  fr: "Mission 7 : un projet réel de BRM"
+  en: "Mission 7: a real BRM project"
+# Left out of the exam (short exam: missions 1 to 6), provisional.
+in_exam: false
+source: "Fiche de réglages du projet BRM (Tower Bridge, non fournie) ; [FL] guide de formation du fab lab §4 ; aspiration : manuel d'installation BRM ; barème supposé"
+instructions:
+  fr: |
+    La machine est allumée, la référence est faite. Le Tower Bridge de BRM est chargé, tel que
+    LightBurn l'envoie : un calque Line à 20 mm/s et 60 %, les réglages de la fiche de BRM
+    (donnés pour une BRM Pro 1600 de 150 W, supposés valables ici).
+    Une plaque de MDF de 3 mm est sur le plateau, sous le dessin.
+    1. Choisir la bonne sortie de l'aspiration pour une découpe (« Périphériques ») ;
+    2. Z−, tête au-dessus de la plaque, Focus, Enter, puis Frame ;
+    3. Start, et laisser la découpe finir (environ 43 minutes : prendre l'horloge ×10).
+    Ne changez pas les réglages : ce sont ceux de BRM.
+    Cliquez enfin sur « Terminer et corriger ».
+  en: |
+    The machine is on, the homing is done. The BRM Tower Bridge is loaded, as
+    LightBurn sends it: a Line layer at 20 mm/s and 60 %, the settings of the BRM spec sheet
+    (given for a 150 W BRM Pro 1600, assumed valid here).
+    A 3 mm MDF sheet is on the bed, under the drawing.
+    1. Choose the right extraction outlet for a cut (“Peripherals”);
+    2. Z−, head above the sheet, Focus, Enter, then Frame;
+    3. Start, and let the cut finish (about 43 minutes: use the ×10 clock).
+    Do not change the settings: they are BRM's.
+    Finally, click “Finish and grade”.
+exam_instructions:
+  fr: "Découpez le projet chargé (réglages de la fiche de BRM) entièrement et proprement sur la plaque, en suivant la procédure du Fab Lab."
+  en: "Cut the loaded project (settings of the BRM spec sheet) entirely and cleanly on the sheet, following the Fab Lab procedure."
+start:
+  power: on
+  homed: true
+  job: tower_bridge_3mm.rd
+  material: mdf_3
+  sheet_corner: [420, 10]
+  sheet_size: [880, 620]
+  peripherals: {extraction_high: on}
+expected:
+  - id: cut_through
+    kind: layer_outcome
+    layer: 0
+    value: THROUGH
+    points: 4
+    correction:
+      fr: "Le calque doit traverser sans brûler : autofocus avant Start, réglages de BRM inchangés (20 mm/s, 60 %)."
+      en: "The layer must cut through without burning: autofocus before Start, BRM settings unchanged (20 mm/s, 60 %)."
+  - id: extraction_low
+    kind: attribute
+    name: run.extraction_high
+    value: false
+    points: 2
+    correction:
+      fr: "Pour une découpe, l'aspiration passe par la sortie basse : décocher « aspiration haute (gravure) »."
+      en: "For a cut, extraction goes through the lower outlet: untick “upper extraction outlet (engraving)”."
+  - id: order
+    kind: actions_in_order
+    actions: ["press_enter focus", "frame_done", "start run", "job_done"]
+    points: 2
+    correction:
+      fr: "Dans l'ordre : autofocus (Focus, Enter), Frame complet, puis Start, et laisser finir."
+      en: "In order: autofocus (Focus, Enter), complete Frame, then Start, and let it finish."
+  - id: never_without_autofocus
+    kind: never
+    action: "start run no_focus"
+    after: "start run"
+    points: 2
+    correction:
+      fr: "Ne jamais lancer une découpe sans autofocus."
+      en: "Never start a cut without autofocus."
+  - id: no_refusal
+    kind: no_refusal
+    points: 1
+    correction:
+      fr: "La machine a refusé une action : suivre la procédure dans l'ordre."
+      en: "The machine refused an action: follow the procedure in order."

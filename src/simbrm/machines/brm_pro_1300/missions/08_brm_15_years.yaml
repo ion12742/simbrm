@@ -1,0 +1,98 @@
+# Mission 8: engrave and cut a real BRM project, "BRM 15 years", on an ABS engraving sheet. BRM
+# project settings sheet (not included): engraving 600 mm/s, 20 %, interval 0.04; the BRM file cuts
+# the outline at 20 mm/s, 85 % (real file, machines/brm_pro_1300/projects). At start, the outline is
+# set to 40 mm/s: it does not cut through (assumed: threshold of 4.0 J/mm in materials.yaml). Mixed
+# job (engraving and cutting): extraction outlet not scored (assumed). 230 × 210 mm sheet under the
+# drawing (assumed); job in Absolute Coords: no "on the sheet" expectation. Scoring assumed.
+id: brm_15_years
+title:
+  fr: "Mission 8 : graver et découper « BRM 15 ans » sur une plaque ABS"
+  en: "Mission 8: engrave and cut “BRM 15 ans” on an ABS sheet"
+exam_title:
+  fr: "Mission 8 : un projet réel de BRM, gravé et découpé"
+  en: "Mission 8: a real BRM project, engraved and cut"
+# Left out of the exam (short exam: missions 1 to 6), provisional.
+in_exam: false
+source: "Fiche de réglages du projet BRM (BRM 15 ans, non fournie) ; fichier réel du projet ; [FL] guide de formation du fab lab §4 ; barème supposé"
+instructions:
+  fr: |
+    La machine est allumée, la référence est faite. Le projet « BRM 15 ans » est chargé : trois
+    calques Fill gravés à 600 mm/s et 20 % (intervalle 0,04 mm), puis le contour (calque 3), découpé.
+    Une plaque de gravure ABS est sur le plateau, sous le dessin.
+    Le fichier de BRM découpe le contour à 20 mm/s et 85 % ; ici, il est réglé à 40 mm/s.
+    1. Régler le calque 3 au panneau : Enter (premier calque), Z± jusqu'au calque 3, Enter
+       (« Layer set »), Z± jusqu'à Speed, CL puis les chiffres, Enter, Esc : 20 mm/s ; au Fab
+       Lab, ces réglages se font dans LightBurn ;
+    2. Z−, tête au-dessus de la plaque, Focus, Enter, puis Frame ;
+    3. Start, et laisser le travail finir (environ 71 minutes : prendre l'horloge ×10).
+    Cliquez enfin sur « Terminer et corriger ».
+  en: |
+    The machine is on, the homing is done. The “BRM 15 ans” project is loaded: three
+    Fill layers engraved at 600 mm/s and 20 % (interval 0.04 mm), then the outline (layer 3), cut.
+    An ABS engraving sheet is on the bed, under the drawing.
+    The BRM file cuts the outline at 20 mm/s and 85 %; here, it is set to 40 mm/s.
+    1. Set layer 3 on the panel: Enter (first layer), Z± up to layer 3, Enter
+       (“Layer set”), Z± up to Speed, CL then the digits, Enter, Esc: 20 mm/s; at the Fab
+       Lab, these settings are made in LightBurn;
+    2. Z−, head above the sheet, Focus, Enter, then Frame;
+    3. Start, and let the job finish (about 71 minutes: use the ×10 clock).
+    Finally, click “Finish and grade”.
+exam_instructions:
+  fr: "Gravez et découpez le projet chargé avec les réglages de BRM (gravure 600 mm/s, 20 % ; contour 20 mm/s, 85 %), en suivant la procédure du Fab Lab."
+  en: "Engrave and cut the loaded project with the BRM settings (engraving 600 mm/s, 20 %; outline 20 mm/s, 85 %), following the Fab Lab procedure."
+start:
+  power: on
+  homed: true
+  job: brm_15_years_engraving.rd
+  material: abs_engraving
+  sheet_corner: [540, 360]
+  sheet_size: [230, 210]
+  settings:
+    3: {speed: 40}
+expected:
+  - id: engraving_0
+    kind: fill_outcome
+    layer: 0
+    value: ENGRAVED
+    points: 2
+    correction:
+      fr: "La gravure doit être nette : autofocus avant Start, réglages de BRM (600 mm/s, 20 %)."
+      en: "The engraving must be clean: autofocus before Start, BRM settings (600 mm/s, 20 %)."
+  - id: engraving_1
+    kind: fill_outcome
+    layer: 1
+    value: ENGRAVED
+    points: 1
+    correction:
+      fr: "La gravure doit être nette : autofocus avant Start, réglages de BRM (600 mm/s, 20 %)."
+      en: "The engraving must be clean: autofocus before Start, BRM settings (600 mm/s, 20 %)."
+  - id: engraving_2
+    kind: fill_outcome
+    layer: 2
+    value: ENGRAVED
+    points: 1
+    correction:
+      fr: "La gravure doit être nette : autofocus avant Start, réglages de BRM (600 mm/s, 20 %)."
+      en: "The engraving must be clean: autofocus before Start, BRM settings (600 mm/s, 20 %)."
+  - id: contour
+    kind: layer_outcome
+    layer: 3
+    value: THROUGH
+    points: 4
+    correction:
+      fr: "Le contour doit traverser : 20 mm/s et 85 %, comme dans le fichier de BRM."
+      en: "The outline must cut through: 20 mm/s and 85 %, as in the BRM file."
+  - id: never_without_autofocus
+    kind: never
+    action: "start run no_focus"
+    after: "start run"
+    points: 2
+    correction:
+      fr: "Ne jamais lancer un travail sans autofocus."
+      en: "Never start a job without autofocus."
+  - id: no_refusal
+    kind: no_refusal
+    points: 1
+    correction:
+      fr: "La machine a refusé une action : suivre la procédure dans l'ordre."
+      en: "The machine refused an action: follow the procedure in order."

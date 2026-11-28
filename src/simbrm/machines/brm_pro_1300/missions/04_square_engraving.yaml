@@ -1,0 +1,119 @@
+# Mission 4: engrave a square in Fill without burning. Procedure: [FL] fab lab training guide §4
+# (Fill = raster engraving; do not change Power Min; autofocus; Frame before Start).
+# The result comes from the engraving model (sim/material_model.fill_outcome): energy per
+# area = energy per millimetre / interval, **assumed** thresholds of the material
+# (materials.yaml).
+# Start settings: too much energy (100 mm/s, 60 %, interval 0.1 mm: 9 J/mm², burnt).
+# The interval is set in LightBurn (not on the panel): fixed here, given in the instructions
+# (to be confirmed). Engraving judged alone, without air assist (assumed).
+# Provisional: scoring, unlimited attempts, start Power Min (20 %), imposed material.
+id: square_engraving
+title:
+  fr: "Mission 4 : graver un carré en Fill sans brûler"
+  en: "Mission 4: engrave a square in Fill without burning"
+exam_title:  # neutral in the exam
+  fr: "Mission 4 : graver un carré sans brûler"
+  en: "Mission 4: engrave a square without burning"
+source: "[FL] guide de formation du fab lab §4 ; seuils de gravure supposés (materials.yaml)"
+instructions:
+  fr: |
+    La machine est allumée, la référence est faite, un carré de 20 mm à graver (calque Fill) est chargé.
+    Une plaque de contreplaqué de 3,5 mm est sur le plateau.
+    Le calque est réglé à 100 mm/s et 60 % : avec ce réglage, la gravure brûle.
+    Le carré est balayé tous les 0,1 mm (intervalle réglé dans LightBurn, il ne change pas ici) :
+    plus l'intervalle est petit, plus la gravure reçoit d'énergie.
+    Trouvez une vitesse et une puissance qui gravent sans brûler :
+    1. régler le calque au panneau (Enter, Enter, « Layer set », Z±, CL puis les chiffres, Enter, Esc) ;
+       au Fab Lab, ces réglages se font dans LightBurn ;
+    2. ne pas changer Power Min (procédure du Fab Lab) ; Power Max ne peut pas descendre sous
+       Power Min (20 %) : jouer aussi sur la vitesse ;
+    3. cocher « aspiration haute (gravure) » dans « Périphériques » : la gravure aspire par la
+       sortie haute (manuel d'installation BRM ; c'est noté) ;
+       puis Z−, tête au-dessus de la plaque, Focus, Enter (comme dans la mission 2), Frame, Start ;
+    4. regarder le résultat dans « Contrôle et matériau » : à peine marqué, gravé, ou brûlé.
+    La dernière gravure allée jusqu'au bout est notée. Cliquez enfin sur « Terminer et corriger ».
+  en: |
+    The machine is on, the homing is done, a 20 mm square to engrave (Fill layer) is loaded.
+    A 3.5 mm plywood sheet is on the bed.
+    The layer is set to 100 mm/s and 60 %: with this setting, the engraving burns.
+    The square is scanned every 0.1 mm (interval set in LightBurn, it does not change here):
+    the smaller the interval, the more energy the engraving gets.
+    Find a speed and a power that engrave without burning:
+    1. set the layer on the panel (Enter, Enter, “Layer set”, Z±, CL then the digits, Enter, Esc);
+       at the Fab Lab, these settings are made in LightBurn;
+    2. do not change Min Power (Fab Lab procedure); Max Power cannot go below
+       Min Power (20 %): adjust the speed too;
+    3. tick “upper extraction outlet (engraving)” in “Peripherals”: engraving extracts through the
+       upper outlet (BRM installation manual; it is graded);
+       then Z−, head above the sheet, Focus, Enter (as in mission 2), Frame, Start;
+    4. look at the result in “Checks and material”: barely marked, engraved, or burnt.
+    The last engraving that ran to the end is graded. Finally, click “Finish and grade”.
+exam_instructions:
+  fr: "Réglez la vitesse et la puissance du calque Fill (au panneau, fenêtre « Layer set » ; Power Max ne peut pas descendre sous Power Min ; intervalle fixe de 0,1 mm) pour que le carré soit gravé sans brûler, aspiration par la sortie haute, en suivant la procédure du Fab Lab. Vous pouvez recommencer : la dernière gravure finie est notée."
+  en: "Set the speed and the power of the Fill layer (on the panel, “Layer set” window; Max Power cannot go below Min Power; fixed interval of 0.1 mm) so that the square is engraved without burning, with extraction through the upper outlet, following the Fab Lab procedure. You can start again: the last finished engraving is graded."
+start:
+  power: on
+  homed: true
+  job: fill_square_20mm.rd
+  material: plywood_3_5
+  sheet_corner: [90, 10]  # assumed: sheet under the square (100 to 120 mm, 20 to 40 mm)
+  settings:
+    3: {speed: 100, power_max: 60, power_min: 20}
+expected:
+  - id: engraved
+    kind: fill_outcome
+    layer: 3
+    value: ENGRAVED
+    points: 6
+    correction:
+      fr: "La gravure doit marquer sans brûler : moins d'énergie si elle brûle (plus vite ou moins de puissance) ; si elle est à peine marquée, vérifier d'abord l'autofocus, puis donner plus d'énergie."
+      en: "The engraving must mark without burning: less energy if it burns (faster or less power); if it is barely marked, check the autofocus first, then give more energy."
+  - id: power_min_unchanged
+    kind: layer_setting
+    layer: 3
+    name: power_min
+    min: 19.9
+    max: 20.1
+    points: 2
+    correction:
+      fr: "Ne pas changer Power Min (procédure du Fab Lab) : régler seulement la vitesse et Power Max."
+      en: "Do not change Min Power (Fab Lab procedure): set only the speed and Max Power."
+  - id: never_without_autofocus
+    kind: never
+    action: "start run no_focus"
+    after: "start run"
+    points: 2
+    correction:
+      fr: "Ne jamais lancer une gravure sans autofocus."
+      en: "Never start an engraving without autofocus."
+  - id: frame_before_start
+    kind: actions_in_order
+    actions: ["frame_done", "start run"]
+    points: 2
+    correction:
+      fr: "Faire un Frame complet avant Start."
+      en: "Do a complete Frame before Start."
+  - id: engraving_finished
+    kind: action_done
+    action: job_done
+    points: 2
+    correction:
+      fr: "La gravure doit aller jusqu'au bout (ne pas l'arrêter)."
+      en: "The engraving must run to the end (do not stop it)."
+  - id: no_refusal
+    kind: no_refusal
+    points: 1
+    correction:
+      fr: "La machine a refusé une action : suivre la procédure dans l'ordre."
+      en: "The machine refused an action: follow the procedure in order."
+  # Check the high extraction outlet (engraving, BRM installation manual), recorded at the
+  # start of the last finished engraving (ticking the box afterwards does not count).
+  # Points assumed.
+  - id: extraction_high
+    kind: attribute
+    name: run.extraction_high
+    value: true
+    points: 2
+    correction:
+      fr: "Pour une gravure, l'aspiration passe par la sortie haute : cocher « aspiration haute (gravure) »."
+      en: "For an engraving, extraction goes through the upper outlet: tick “upper extraction outlet (engraving)”."

@@ -1,0 +1,92 @@
+# Profile of the BRM Pro 1300 laser cutter of the fab lab.
+#
+# Each value carries its source, or the word "assumed".
+# Sources:
+#   [FL]    fab lab training guide for the BRM (not included)
+#   [OBS]   confirmed at the fab lab on 11/11/2026
+#   [ARCH]  docs/ARCHITECTURE.md §2 (LightBurn, BRM profile, Ruida controller)
+#   [SPEC]  project specification (values not measured on the machine)
+#   [M p.N] BRM manual of the standard range, illustrated with the 4060X, page N
+#   [LBV]   official BRM profile of LightBurn (BRM_Lasers_All_Machines.lbvendor, machine
+#           Pro 1300), imported on 11/11/2026
+
+name: BRM Pro 1300          # [OBS]
+controller: ruida           # [ARCH]; RuiDa panel [M p.32]
+
+# Machine zero: rear right [LBV]. Consistent with the "BRM 15 years" file written by
+# LightBurn set up this way (tests/fixtures/real): its text only reads the right way round
+# with X to the left. X grows to the left, Y to the front. To be confirmed on the machine:
+# corner the head goes to when homing.
+origin: rear_right
+
+# Work area: 130 × 90 cm, height 20 cm [FL].
+work_area_mm:
+  x: 1300
+  y: 900
+  z: 200
+
+# Maximum axis speeds [SPEC].
+max_speed_mm_s:
+  x: 1500
+  y: 800
+
+# Maximum recommended cutting speed [SPEC]. This is advice, not a machine limit: the error
+# checker reports it, the motion does not cap it.
+recommended_cut_speed_max_mm_s: 60
+
+# 150 W CO2 laser tube [FL].
+laser:
+  type: CO2
+  power_w: 150
+
+# Assumed: example values of the "User para" screen in the standard range manual [M p.78]
+# (Max Acc 2000, Idle Acc 2000, Start speed 15, Idle speed 300), not those of the Pro 1300.
+# Accelerations along the path; the per-axis limits only apply to speeds.
+# "Idle speed" = speed of laser-off moves [M p.78].
+acceleration_mm_s2:
+  cut: 2000
+  travel: 2000
+start_speed_mm_s: 15
+idle_speed_mm_s: 300
+
+# Optics. Focal length of the lens: 50.8 mm (2 inches), assumed (to be read on the BRM); it
+# is not used by the simulator yet. Height of the focal point above the bottom of the bed
+# travel: assumed (195 mm, below the top of the 200 mm travel), not derived from the lens;
+# the autofocus brings the sheet surface to this height.
+focus:
+  lens_focal_mm: 50.8
+  focal_plane_mm: 195
+
+# Delayed extraction: after a cut (finished, stopped or in alarm), the extractor keeps
+# removing the fumes for this time. Assumed: 20 s (the real duration is set on the BRM, to be
+# read).
+extraction_delay_s: 20
+
+# Maximum acceleration of each axis. Assumed: no per-axis value known (to be read in
+# "Machine para" of the BRM, [M p.39]); the path value is reused, so the per-axis limit
+# changes nothing for now. The mechanism is in place.
+axis_acceleration_mm_s2:
+  x: 2000
+  y: 2000
+
+# Side panel switches to set to "on" before pressing reset button no. 2, in this order [FL]
+# (fab lab training guide §4). Assumed: each one switches the machine off when set back to
+# "off" (their exact role is not described); the order is not checked by the machine (a
+# mission may score it).
+power_button: {fr: "Reset n° 2", en: "Reset no. 2"}   # reset button no. 2 of the side panel [FL] §4
+power_button_name: {fr: "bouton reset n° 2", en: "reset button no. 2"}   # its name in the messages
+# Screen text of the pause alerts, by code (kept out of the core).
+alerts:
+  water: "Water Error / Work Paused"   # [M p.43]
+  lid: "Lid Open"   # assumed text; lid open = immediate stop (BRM manual p.14)
+# Mapping to the side panel of the BRM manual p.15, assumed and to be confirmed:
+# key no. 1 = main switch, key no. 3 = Laser Power, switch no. 4 = Auxiliary ON,
+# button no. 2 = Reset.
+power_switches:
+  key_1: {fr: "clé n° 1", en: "key switch no. 1"}
+  key_3: {fr: "clé n° 3", en: "key switch no. 3"}
+  switch_4: {fr: "interrupteur n° 4", en: "switch no. 4"}
+
+# Fab Lab Power Min (%), not to be changed [FL] (fab lab training guide §4). Value not known
+# yet: once known, write it here, for example:
+# fab_lab_power_min_percent: 10

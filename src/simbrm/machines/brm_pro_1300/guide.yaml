@@ -1,0 +1,140 @@
+# Guided training: the fab lab procedure step by step, next to the panel.
+# Each step says what to do, where the gesture comes from, which controls to highlight
+# (target) and when it is done (done). Format: simbrm/missions/guide.py.
+# Start as in mission 1: machine powered off, keys on "off", emergency stop pressed.
+title:
+  fr: "Formation guidée : de l'allumage à la découpe"
+  en: "Guided training: from power-on to cutting"
+source:
+  fr: "[FL] §4 ; [M p.32-34]"
+  en: "[FL] §4; [M p.32-34]"
+start:
+  power: off
+  switches: off
+  emergency_stop: on
+steps:
+  - id: emergency_stop
+    text:
+      fr: >-
+        Déverrouiller l'arrêt d'urgence (un quart de tour) : cliquer sur le gros bouton rouge.
+        (Au Fab Lab, on scanne d'abord le boîtier, étape 1 : pas simulé.)
+      en: "Release the emergency stop (a quarter turn): click the big red button. (At the Fab Lab, you first scan the box, step 1: not simulated.)"
+    source:
+      fr: "[FL] §4, étapes 1 et 2 ; [M p.43]"
+      en: "[FL] §4, steps 1 and 2; [M p.43]"
+    target: [estop]
+    done: {fact: emergency_stop_released}
+  - id: key_1
+    text:
+      fr: "Tourner la clé n° 1 (panneau d'allumage, côté droit)."
+      en: "Turn key switch no. 1 (side panel, right side)."
+    source:
+      fr: "[FL] §4, étape 3"
+      en: "[FL] §4, step 3"
+    target: [key_1]
+    done: {fact: switch key_1}
+  - id: key_3
+    text:
+      fr: "Mettre la clé n° 3 sur « on »."
+      en: "Set key switch no. 3 to “on”."
+    source:
+      fr: "[FL] §4, étape 4"
+      en: "[FL] §4, step 4"
+    target: [key_3]
+    done: {fact: switch key_3}
+  - id: switch_4
+    text:
+      fr: "Mettre l'interrupteur n° 4 sur « on »."
+      en: "Set switch no. 4 to “on”."
+    source:
+      fr: "[FL] §4, étape 4"
+      en: "[FL] §4, step 4"
+    target: [switch_4]
+    done: {fact: switch switch_4}
+  - id: power_on
+    text:
+      fr: "Appuyer sur le bouton reset n° 2 : la machine s'allume."
+      en: "Press reset button no. 2: the machine switches on."
+    source:
+      fr: "[FL] §4, étape 5"
+      en: "[FL] §4, step 5"
+    target: [power_button]
+    done: {fact: powered}
+  - id: reference_reset
+    text:
+      fr: "Prise de référence, obligatoire avant de bouger les axes : touche Reset du panneau."
+      en: "Homing, required before moving the axes: Reset key on the panel."
+    source: "[FL] §4"
+    target: [reset]
+    done: {action: press_reset}
+  - id: reference_enter
+    text:
+      fr: "Puis Enter : la tête va à son origine."
+      en: "Then Enter: the head goes to its origin."
+    source: "[FL] §4"
+    target: [enter]
+    done: {action: press_enter reference}
+  - id: job
+    text:
+      fr: >-
+        Charger le travail : menu « Fichier › Ouvrir un fichier .rd… » (exemple :
+        tests/fixtures/synthetic/square_50mm.rd), ou l'envoyer depuis LightBurn.
+      en: "Load the job: “File › Open .rd file…” menu (example: tests/fixtures/synthetic/square_50mm.rd), or send it from LightBurn."
+    source: "[FL] §4 (LightBurn)"
+    target: []
+    done: {fact: job_loaded}
+  - id: material
+    text:
+      fr: "Choisir le matériau posé sur le plateau (« Contrôle et matériau ») : la plaque est posée."
+      en: "Choose the material placed on the bed (“Checks and material”): the sheet is placed."
+    source:
+      fr: "simulateur"
+      en: "simulator"
+    target: [material]
+    done: {fact: sheet_placed}
+  - id: bed
+    text:
+      fr: "Descendre un peu le lit : touche Z−."
+      en: "Lower the bed a little: Z− key."
+    source: "[FL] §4 (autofocus)"
+    target: [z_minus]
+    done: {action: jog_z down}
+  - id: head
+    text:
+      fr: "Amener la tête au-dessus du matériau avec les flèches X± et Y±."
+      en: "Bring the head above the material with the X± and Y± arrows."
+    source: "[FL] §4 (autofocus)"
+    target: [x_minus, x_plus, y_minus, y_plus]
+    done: {action: jog}
+  - id: focus
+    text:
+      fr: "Autofocus : touche Focus…"
+      en: "Autofocus: Focus key…"
+    source: "[FL] §4 (autofocus)"
+    target: [focus]
+    done: {action: press_focus}
+  - id: focus_enter
+    text:
+      fr: >-
+        … puis Enter. Au-dessus du vide, l'autofocus est refusé : Esc, ramener la tête sur la
+        plaque (X±, Y±), puis de nouveau Focus et Enter.
+      en: "… then Enter. Over an empty area, the autofocus is refused: Esc, bring the head back over the sheet (X±, Y±), then Focus and Enter again."
+    source: "[FL] §4 (autofocus)"
+    target: [enter, esc]
+    done: {action: press_enter focus}
+  - id: frame
+    text:
+      fr: "Frame : la tête parcourt le cadre du travail ; vérifier qu'il tient sur la plaque."
+      en: "Frame: the head goes around the frame of the job; check that it fits on the sheet."
+    source:
+      fr: "[FL] §4 ; [M p.32-33]"
+      en: "[FL] §4; [M p.32-33]"
+    target: [frame]
+    done: {action: frame_done}
+  - id: start
+    text:
+      fr: "Start/Pause : la découpe commence. Regarder le résultat dans « Contrôle et matériau »."
+      en: "Start/Pause: the cut starts. Look at the result in “Checks and material”."
+    source: "[M p.32-33]"
+    target: [start_pause]
+    done: {action: job_done}

@@ -1,0 +1,169 @@
+# Control panel of the BRM Pro 1300 of the fab lab.
+#
+# Sources:
+#   [M p.N] BRM manual of the standard range, illustrated with the 4060X, page N
+#   [FL]    fab lab training guide for the BRM (not included)
+#
+# First panel: RuiDa "RD320-N Control System" from the manual [M p.32-33]. To be confirmed by
+# a photo of the Pro 1300 panel. The Focus key comes from the
+# Fab Lab guide and is missing from the manual: "to be confirmed".
+#
+# Arrows (assumed): the keys keep their place from the manual [M p.32] (X− on the left, X+
+# on the right, Y+ at the top, Y− at the bottom); the triangle of each key shows where the
+# head goes as seen by the operator (and on screen).
+# Machine zero at the rear right: X+ moves the head to the left (triangle to the left, on
+# the right key), Y+ to the front, the bottom of the screen (triangle down, on the top key);
+# the triangles therefore point towards HOME.
+# The keyboard arrows follow the triangles. To be confirmed on the BRM panel.
+# Key position (row, col) and look (shape, fill, border): from the panel image [M p.32]:
+# screen at the top left, round keypad on the right, two rows under the screen, motion block
+# at the bottom right (triangle arrows, round yellow HOME), red Reset, Stop with a red
+# border, Start/Pause with a green border. Focus is not on the image: set apart, "to be
+# confirmed". Simplified grid (assumed): exact sizes and gaps not reproduced. Write the
+# numbers without a leading zero: in YAML, 010 reads as 8 (octal).
+# shape: rect (rounded rectangle), circle, triangle_up / down / left / right.
+# role: role of the key [M p.32-33]; Focus: [FL] §4.
+# shortcut: PC keyboard key; a choice of the simulator, not of the machine. The keyboard
+# arrows follow the triangles (up arrow = triangle pointing up, Y−).
+# Several keys for the same panel key: separated by "|" (keyboard Enter and keypad Enter).
+# When held, only the arrows and Z± repeat (assumed: on the machine, the key moves as long
+# as it is pressed).
+# Colours: photo of the real panel, BRM manual p.13: green keys, red Reset and Stop, orange
+# arrow cross, green keypad. Exact shades assumed, chosen for readable text, pressed key
+# included. HOME: round and yellow as in the image [M p.32], the photo says nothing about it
+# (unchanged).
+# Labels: those of the text on p.33; the image prints "diag nose", "speed", "Min-Power",
+# "Start Pause" (deliberate difference, more readable; the messages and the input use them).
+#
+# action: what the key does in the simulator (closed list, see core/panel.py);
+# null = "not simulated for now".
+# French texts shown to the user (role, source, simulator texts of the menus):
+# {fr: …, en: …} (core/panel.py); the labels of the keys and of the screen stay in English,
+# as on the machine.
+
+name: RD320-N
+source: {fr: "[M p.32-33] ; couleurs : photo du panneau, manuel BRM p.13", en: "[M p.32-33]; colors: photo of the panel, BRM manual p.13"}
+
+# Place of the screen in the key grid [M p.32].
+screen: {row: 0, col: 0, rows: 4, cols: 6}
+
+keys:
+  - {id: reset, label: Reset, row: 4, col: 0, action: press_reset, source: "[M p.32-33], [FL]", shape: rect, fill: "#c62828", role: {fr: "remet le système à zéro et lance la prise de référence", en: "resets the system and starts homing"}, shortcut: "F8"}
+  - {id: origin, label: Origin, row: 4, col: 1, action: set_origin, source: "[M p.32-33]", shape: rect, fill: "#2e7d32", role: {fr: "la position actuelle devient le point zéro du travail", en: "the current position becomes the zero point of the job"}, shortcut: "O"}
+  - {id: laser, label: Laser, row: 5, col: 0, action: fire_laser, source: "[M p.32-33]", shape: rect, fill: "#2e7d32", role: {fr: "tir du laser", en: "fires the laser"}, shortcut: "Shift+L"}
+  - {id: frame, label: Frame, row: 4, col: 3, action: frame, source: "[M p.32-33]", shape: rect, fill: "#2e7d32", role: {fr: "parcourt le cadre du travail", en: "traces the frame of the job"}, shortcut: "F7"}
+  - {id: file, label: File, row: 5, col: 4, action: open_file, source: "[M p.32-33]", shape: rect, fill: "#2e7d32", role: {fr: "gestion des fichiers", en: "file management"}, shortcut: "L"}
+  - {id: speed, label: Speed, row: 5, col: 1, action: open_speed, source: "[M p.32-33]", shape: rect, fill: "#2e7d32", role: {fr: "vitesse des flèches et du calque choisi", en: "speed of the arrow keys and of the selected layer"}, shortcut: "S"}
+  - {id: max_power, label: Max Power, row: 5, col: 3, action: open_max_power, source: "[M p.32-33]", shape: rect, fill: "#2e7d32", role: {fr: "puissance de la touche Laser et puissance max du calque", en: "power of the Laser key and max power of the layer"}, shortcut: "P"}
+  - {id: min_power, label: Min Power, row: 5, col: 2, action: open_min_power, source: "[M p.32-33]", shape: rect, fill: "#2e7d32", role: {fr: "puissance min du calque", en: "min power of the layer"}, shortcut: "Shift+P"}
+  - {id: stop, label: Stop, row: 4, col: 5, action: stop, source: "[M p.32-33]", shape: rect, fill: "#c62828", role: {fr: "arrête le travail", en: "stops the job"}, shortcut: "F6"}
+  - {id: start_pause, label: Start/Pause, row: 5, col: 5, action: start, source: "[M p.32-33]", shape: rect, fill: "#2e7d32", role: {fr: "lance ou met en pause le travail en cours", en: "starts or pauses the current job"}, shortcut: "F5"}
+  - {id: z_plus, label: Z+, row: 4, col: 6, action: jog_z_plus, source: "[M p.32-33], [FL]", shape: rect, fill: "#2e7d32", role: {fr: "axe Z ou pages du menu ; au Fab Lab, monte le lit", en: "Z axis or menu pages; at the Fab Lab, raises the bed"}, shortcut: "PgUp"}
+  - {id: y_plus, label: Y+, row: 4, col: 7, action: jog_y_plus, source: {fr: "[M p.32-33] ; sens du triangle supposé", en: "[M p.32-33]; triangle direction assumed"}, shape: triangle_down, fill: "#fb8c00", role: {fr: "axe Y ou curseur ; Y augmente : la tête va vers l'avant, vers le bas à l'écran ; dans un menu, ligne suivante", en: "Y axis or cursor; Y increases: the head moves to the front, down on the screen; in a menu, next line"}, shortcut: "Down"}
+  - {id: home, label: HOME, row: 5, col: 7, action: press_home, source: "[M p.32-33], [M p.35-43]", shape: circle, fill: "#fbc02d", role: {fr: "menu de prise de référence", en: "homing menu"}, shortcut: "H"}
+  - {id: z_minus, label: Z−, row: 6, col: 6, action: jog_z_minus, source: "[M p.32-33], [FL]", shape: rect, fill: "#2e7d32", role: {fr: "axe Z ou pages du menu ; au Fab Lab, descend le lit", en: "Z axis or menu pages; at the Fab Lab, lowers the bed"}, shortcut: "PgDown"}
+  - {id: x_minus, label: X−, row: 5, col: 6, action: jog_x_minus, source: {fr: "[M p.32-33] ; sens du triangle supposé", en: "[M p.32-33]; triangle direction assumed"}, shape: triangle_right, fill: "#fb8c00", role: {fr: "axe X ou curseur ; X diminue : la tête va vers la droite (zéro machine à droite)", en: "X axis or cursor; X decreases: the head moves to the right (machine zero on the right)"}, shortcut: "Right"}
+  - {id: enter, label: Enter, row: 4, col: 8, action: press_enter, source: "[M p.32-33], [FL]", shape: rect, fill: "#2e7d32", role: {fr: "valider", en: "confirm"}, shortcut: "Return|Enter"}
+  - {id: x_plus, label: X+, row: 5, col: 8, action: jog_x_plus, source: {fr: "[M p.32-33] ; sens du triangle supposé", en: "[M p.32-33]; triangle direction assumed"}, shape: triangle_left, fill: "#fb8c00", role: {fr: "axe X ou curseur ; X augmente : la tête va vers la gauche (zéro machine à droite)", en: "X axis or cursor; X increases: the head moves to the left (machine zero on the right)"}, shortcut: "Left"}
+  - {id: menu, label: Menu, row: 4, col: 4, action: open_menu, source: "[M p.32-33]", shape: rect, fill: "#2e7d32", role: {fr: "réglages", en: "settings"}, shortcut: "M"}
+  - {id: focus, label: Focus, row: 7, col: 0, action: press_focus, source: {fr: "[FL], à confirmer", en: "[FL], to be confirmed"}, shape: rect, fill: "#2e7d32", role: {fr: "autofocus : Focus puis Enter (guide du Fab Lab)", en: "autofocus: Focus then Enter (Fab Lab guide)"}, shortcut: "F"}
+  - {id: esc, label: Esc, row: 6, col: 8, action: press_esc, source: "[M p.32-33]", shape: rect, fill: "#2e7d32", role: {fr: "arrêt ou fermeture", en: "stop or close"}, shortcut: "Escape"}
+  - {id: y_minus, label: Y−, row: 6, col: 7, action: jog_y_minus, source: {fr: "[M p.32-33] ; sens du triangle supposé", en: "[M p.32-33]; triangle direction assumed"}, shape: triangle_up, fill: "#fb8c00", role: {fr: "axe Y ou curseur ; Y diminue : la tête va vers l'arrière, vers le haut à l'écran ; dans un menu, ligne précédente", en: "Y axis or cursor; Y decreases: the head moves to the back, up on the screen; in a menu, previous line"}, shortcut: "Up"}
+  - {id: diagnose, label: Diagnose, row: 4, col: 2, action: open_diagnose, source: "[M p.32-33]", shape: rect, fill: "#2e7d32", role: {fr: "diagnostic (refroidisseur…)", en: "diagnostics (chiller…)"}, shortcut: "D"}
+  - {id: cl, label: CL, row: 3, col: 8, action: clear_field, source: "[M p.32-33]", shape: circle, fill: "#2e7d32", role: {fr: "effacer le champ", en: "clear the field"}, shortcut: "Backspace"}
+  - {id: d7, label: "7", row: 2, col: 6, action: type_char, source: "[M p.32-33]", shape: circle, fill: "#2e7d32", role: {fr: "chiffre", en: "digit"}, shortcut: "7"}
+  - {id: d8, label: "8", row: 2, col: 7, action: type_char, source: "[M p.32-33]", shape: circle, fill: "#2e7d32", role: {fr: "chiffre", en: "digit"}, shortcut: "8"}
+  - {id: d9, label: "9", row: 2, col: 8, action: type_char, source: "[M p.32-33]", shape: circle, fill: "#2e7d32", role: {fr: "chiffre", en: "digit"}, shortcut: "9"}
+  - {id: d4, label: "4", row: 1, col: 6, action: type_char, source: "[M p.32-33]", shape: circle, fill: "#2e7d32", role: {fr: "chiffre", en: "digit"}, shortcut: "4"}
+  - {id: d5, label: "5", row: 1, col: 7, action: type_char, source: "[M p.32-33]", shape: circle, fill: "#2e7d32", role: {fr: "chiffre", en: "digit"}, shortcut: "5"}
+  - {id: d6, label: "6", row: 1, col: 8, action: type_char, source: "[M p.32-33]", shape: circle, fill: "#2e7d32", role: {fr: "chiffre", en: "digit"}, shortcut: "6"}
+  - {id: d1, label: "1", row: 0, col: 6, action: type_char, source: "[M p.32-33]", shape: circle, fill: "#2e7d32", role: {fr: "chiffre", en: "digit"}, shortcut: "1"}
+  - {id: d2, label: "2", row: 0, col: 7, action: type_char, source: "[M p.32-33]", shape: circle, fill: "#2e7d32", role: {fr: "chiffre", en: "digit"}, shortcut: "2"}
+  - {id: d3, label: "3", row: 0, col: 8, action: type_char, source: "[M p.32-33]", shape: circle, fill: "#2e7d32", role: {fr: "chiffre", en: "digit"}, shortcut: "3"}
+  - {id: d0, label: "0", row: 3, col: 6, action: type_char, source: "[M p.32-33]", shape: circle, fill: "#2e7d32", role: {fr: "chiffre", en: "digit"}, shortcut: "0"}
+  - {id: dot, label: ".", row: 3, col: 7, action: type_char, source: "[M p.32-33]", shape: circle, fill: "#2e7d32", role: {fr: "point décimal", en: "decimal point"}, shortcut: "."}
+
+# Main screen [M p.34]: status bar "Idle  Count:15".
+# English label of each machine state (state names in quotes: without them, YAML would read
+# OFF as the boolean "false"). Only "Idle" is in the manual; "Run", "Pause" come from its
+# description ("En Run/Pause"); the others are assumed.
+state_labels:
+  "OFF": ""
+  "NOT_HOMED": "Idle"          # assumed
+  "AWAIT_ENTER": "Reset"       # assumed
+  "READY": "Idle"              # [M p.34]
+  "FRAMING": "Frame"           # assumed
+  "JOGGING": "Move"            # assumed: arrow-key move
+  "RUNNING": "Run"             # [M p.34]
+  "PAUSED": "Pause"            # [M p.34]
+  "FINISHED": "Finish"         # assumed
+  "ALARM": "Alarm"             # assumed
+
+# Settings of the manual keys, shown in Idle (Spd, Pow) [M p.34]. Assumed values.
+manual:
+  speed_mm_s: 100            # assumed
+  power_max_percent: 10      # assumed
+  power_min_percent: 10      # assumed
+  jog_step_mm: 10            # assumed: one press = 10 mm (the real key moves as long as it is pressed)
+  z_step_mm: 1               # assumed
+
+# Labels of the panel menus and dialogs [M p.35-43].
+texts:
+  speed: "Speed"                          # [M p.35]
+  max_power: "MaxPower1"                  # [M p.35]
+  min_power: "MinPower1"                  # assumed (p.35 only shows MaxPower)
+  ok_exit: "Ok (Enter)   Exit (Esc)"      # Ok and Exit buttons [M p.35]
+  axis_reset: "Axis reset"                # [M p.35]
+  focus: "Focus — Enter"                  # assumed (the manual does not describe this screen)
+  check: "Check"                          # [M p.43]
+  layer_set: "Layer set"                  # layer settings window [M p.36]
+  alarm_title: "RDLaser"                  # title of the alarm window ([M p.43])
+  alarm_buttons: "Ok (Enter)   Exit (Esc)" # buttons of the alarm window ([M p.35-43])
+  layer_field: "Layer"                    # [M p.36]
+  laser_field: "Laser"                    # [M p.36]
+
+# On-screen message of each alarm (alarm code of core/machine.py → text). Assumed (p.43
+# only says that an alarm message appears). The pause alerts ("Water Error / Work Paused",
+# [M p.43]) are in profile.yaml (alerts), a single source.
+alarm_texts:
+  emergency_stop: "Emergency stop"        # assumed
+  out_of_area: "Out of work area"         # assumed
+
+# Inputs of the "Check" screen [M p.43]: limit switches, water protection, switch.
+check_labels:
+  limit_x_plus: "LmtX+"
+  limit_x_minus: "LmtX-"
+  limit_y_plus: "LmtY+"
+  limit_y_minus: "LmtY-"
+  limit_z_plus: "LmtZ+"
+  limit_z_minus: "LmtZ-"
+  water_1: "WP1"
+  water_2: "WP2"
+  lid: "Switch"
+
+# "Menu" and "File" menus [M p.36-42]: labels copied from the manual (typos included).
+menus:
+  menu_title: "Menu"                       # [M p.36]
+  menu_sys_info: "Sys info"
+  menu_sys_config: "Sys config"
+  menu_func: "Func"
+  menu_userpara: "Userpara"
+  menu_machpara: "Machpara"
+  sys_info_title: "System info"            # tab on p.37
+  laser_time: "Total laser:(H:M:S)"        # [M p.37]
+  on_time: "Total on time:(H:M:S)"
+  work_time: "Total work time:(H:M:S)"
+  pre_work_time: "Pre work time(H:M:S)"
+  work_times: "Total work times:"
+  x_travel: "X Total traval:(m)"
+  y_travel: "Y Total traval:(m)"
+  total_count: "Total count:"
+  file_title: "File"                       # [M p.41]
+  udisk_title: "Udisk"                     # [M p.42]
+  not_simulated: {fr: "(non simulé)", en: "(not simulated)"}   # simulator texts, not machine texts
+  back: {fr: "Esc : retour", en: "Esc: back"}
+  empty: {fr: "(vide)", en: "(empty)"}
+  no_usb: {fr: "(aucune clé USB)", en: "(no USB stick)"}
+  delete_title: "Delete"                   # [M p.41]
+  delete_confirm: "Enter : Ok    Esc : Exit"   # simulator text (assumed)
+  deleted: {fr: "supprimé de la mémoire", en: "deleted from memory"}   # simulator text

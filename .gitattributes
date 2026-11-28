@@ -1,0 +1,2 @@
+# Ruida binary files: git must never touch their bytes (line endings).
+*.rd binary

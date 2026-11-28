@@ -1,0 +1,83 @@
+# Mission 5: react to a "Water Error" alarm, then to an emergency stop, following the
+# manual [M p.43]. Scoring assumed.
+# The chiller fault is scheduled: it stops after 2 s of cutting (assumed, for the exercise; recorded
+# in the log as "chiller_fault"). Resuming after Water Error: the Ok / Exit window comes from the
+# manual [M p.35-43]; switching the chiller back on then Start/Pause is **assumed** (to be
+# confirmed). Emergency stop, after the finished cut: release it, reset button no. 2 = Reset button
+# of the side panel (confirmed: BRM manual p.43 and p.15), Enter clears the message, HOME and Enter
+# ([M p.35-43]). The mission stays marked "assumed gestures" (field assumed) as long as resuming
+# after Water Error is not confirmed.
+id: alarms
+title:
+  fr: "Mission 5 : réagir à une Water Error, puis à un arrêt d'urgence"
+  en: "Mission 5: react to a Water Error, then to an emergency stop"
+exam_title:  # neutral in the exam
+  fr: "Mission 5 : une découpe, et ce qui peut arriver"
+  en: "Mission 5: a cut, and what can happen"
+source: "[M p.43] ; reprise après Water Error : supposé ; reset n° 2 = Reset du panneau latéral : manuel BRM p.43 et p.15"
+assumed:
+  fr: "la reprise après Water Error (rallumer le refroidisseur, puis Start/Pause)"
+  en: "the restart after a Water Error (switch the chiller back on, then Start/Pause)"
+instructions:
+  fr: |
+    La machine est allumée, la référence est faite, le carré de 50 mm est chargé et bien réglé.
+    Une plaque de contreplaqué de 3,5 mm est sur le plateau.
+    1. Z−, tête au-dessus de la plaque, Focus, Enter, Frame, puis Start.
+    2. Pendant la découpe, le refroidisseur va s'arrêter : alarme « Water Error / Work Paused ».
+       Fermer la fenêtre (Enter), rallumer le refroidisseur (« Périphériques »), puis
+       Start/Pause pour reprendre, et laisser la découpe finir.
+    3. Ensuite, exercice : enfoncer l'arrêt d'urgence, puis remettre la machine en route :
+       déverrouiller l'arrêt d'urgence, bouton reset n° 2, Enter (efface le message),
+       HOME puis Enter (prise de référence).
+    Cliquez enfin sur « Terminer et corriger ».
+  en: |
+    The machine is on, the homing is done, the 50 mm square is loaded and correctly set.
+    A 3.5 mm plywood sheet is on the bed.
+    1. Z−, head above the sheet, Focus, Enter, Frame, then Start.
+    2. During the cut, the chiller will stop: “Water Error / Work Paused” alarm.
+       Close the window (Enter), switch the chiller back on (“Peripherals”), then
+       Start/Pause to resume, and let the cut finish.
+    3. Then, as an exercise: press the emergency stop, then get the machine running again:
+       release the emergency stop, reset button no. 2, Enter (clears the message),
+       HOME then Enter (homing).
+    Finally, click “Finish and grade”.
+exam_instructions:
+  fr: "Découpez le carré ; réagissez à toute alarme et laissez la découpe finir. Ensuite, faites un arrêt d'urgence et remettez la machine en route, jusqu'à ce qu'elle soit prête à travailler."
+  en: "Cut the square; react to any alarm and let the cut finish. Then, do an emergency stop and get the machine running again, until it is ready to work."
+start:
+  power: on
+  homed: true
+  job: square_50mm.rd
+  material: plywood_3_5
+  sheet_corner: [90, 90]
+  settings:
+    0: {speed: 40, power_max: 95, power_min: 60}
+  chiller_fault_s: 2  # assumed: fault scheduled for the exercise
+expected:
+  - id: resume_after_water_error
+    kind: actions_in_order
+    actions: ["chiller_fault", "set_peripheral chiller on", "start resume", "job_done"]
+    points: 4
+    correction:
+      fr: "Water Error : fermer la fenêtre, rallumer le refroidisseur, puis Start/Pause pour reprendre, et laisser la découpe finir."
+      en: "Water Error: close the window, switch the chiller back on, then Start/Pause to resume, and let the cut finish."
+  - id: emergency_stop_in_order
+    kind: actions_in_order
+    actions: ["job_done", "press_emergency_stop", "release_emergency_stop", "press_power_button", "press_enter clear", "press_home", "press_enter home"]
+    points: 6
+    correction:
+      fr: "Après un arrêt d'urgence : le déverrouiller, bouton reset n° 2, Enter pour effacer le message, puis HOME et Enter (p.43)."
+      en: "After an emergency stop: release it, reset button no. 2, Enter to clear the message, then HOME and Enter (p.43)."
+  - id: machine_ready
+    kind: state
+    value: READY
+    points: 2
+    correction:
+      fr: "À la fin, la machine doit être prête (référence refaite par HOME puis Enter)."
+      en: "At the end, the machine must be ready (homing done again with HOME then Enter)."
+  - id: no_refusal
+    kind: no_refusal
+    points: 1
+    correction:
+      fr: "La machine a refusé une action : suivre la procédure de la p.43 dans l'ordre."
+      en: "The machine refused an action: follow the procedure of p.43 in order."

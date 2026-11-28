@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# Editor and system
+.vscode/*.log
+Thumbs.db
+desktop.ini
+
+# Secrets (must never exist here)
+.env
+
+# Packets recorded by the simulator (Link › Record packets menu): copied by hand when they
+# must be kept as test data.
+tests/fixtures/real/capture_2*.txt

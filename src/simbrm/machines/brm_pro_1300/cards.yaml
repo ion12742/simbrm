@@ -1,0 +1,223 @@
+# Parameter cards: what a setting means, where to find it in LightBurn, what it changes, and
+# where each fact comes from. Format: simbrm/help/cards.py.
+# The locations in LightBurn come from knowledge of LightBurn, not from a source in the
+# repository: they are **assumed** (to be confirmed in the LightBurn version in use).
+# What the real machine does and what the simulator does are written separately.
+# Keys: id, english (name shown by LightBurn or the panel), french, lightburn (location),
+# effect, source, keys (what leads to the card with a right click: a panel key, or a screen
+# field "screen_<field>", for example screen_spd for "Spd:").
+# Texts in two languages: {fr: …, en: …}, or a single text, the same in both.
+# In English, "french" explains the name in a few words (the list shows "english — french").
+cards:
+  - id: speed
+    english: Speed
+    french: {fr: Vitesse (mm/s), en: speed of the head (mm/s)}
+    lightburn:
+      fr: >-
+        Fenêtre « Cuts / Layers » : colonne Spd/Pwr (lecture), champs sous la liste, ou
+        réglages du calque (double-clic sur le calque). Supposé.
+      en: >-
+        “Cuts / Layers” window: Spd/Pwr column (read only), fields below the list, or
+        layer settings (double-click on the layer). Assumed.
+    effect:
+      fr: >-
+        Vitesse de la tête pendant le trait. Plus vite = moins d'énergie déposée par millimètre
+        (énergie = puissance du tube × pourcentage / vitesse) : le trait traverse moins. Au
+        panneau, la touche Speed règle la vitesse des flèches au repos, et celle du calque choisi.
+      en: >-
+        Speed of the head during the line. Faster = less energy per millimeter
+        (energy = tube power × percentage / speed): the line cuts through less. On the
+        panel, the Speed key sets the speed of the arrow keys at rest, and the speed of the
+        selected layer.
+    source:
+      fr: "[FL] §4 ; [M p.32-33] ; formule : modèle du simulateur (supposé)"
+      en: "[FL] §4; [M p.32-33]; formula: simulator model (assumed)"
+    keys: [speed, screen_spd]
+  - id: power_max
+    english:
+      fr: Max Power (« Power Max » dans le guide du Fab Lab)
+      en: Max Power (“Power Max” in the Fab Lab guide)
+    french: {fr: Puissance maximale (%), en: maximum power of the tube (%)}
+    lightburn:
+      fr: >-
+        Fenêtre « Cuts / Layers » : colonne Spd/Pwr (lecture), champs sous la liste, ou
+        réglages du calque (double-clic). Supposé.
+      en: >-
+        “Cuts / Layers” window: Spd/Pwr column (read only), fields below the list, or
+        layer settings (double-click). Assumed.
+    effect:
+      fr: >-
+        Pourcentage de la puissance du tube pendant le trait. Plus de puissance = plus
+        d'énergie : le trait traverse, puis les bords brûlent (modèle du simulateur). Au
+        panneau, Max Power règle aussi la puissance de la touche Laser. Le champ « Pow: » de
+        l'écran montre « max % / min % » : le second nombre est Min Power [M p.34].
+      en: >-
+        Percentage of the tube power during the line. More power = more energy: the line
+        cuts through, then the edges burn (simulator model). On the panel, Max Power also
+        sets the power of the Laser key. The “Pow:” field of the screen shows
+        “max % / min %”: the second number is Min Power [M p.34].
+    source:
+      fr: "[FL] §4 ; [M p.32-33] ; traverse / brûle : modèle du simulateur (supposé)"
+      en: "[FL] §4; [M p.32-33]; cut through / burnt: simulator model (assumed)"
+    keys: [max_power, screen_pow]
+  - id: power_min
+    english: Min Power
+    french: {fr: Puissance minimale (%), en: minimum power of the tube (%)}
+    lightburn:
+      fr: "Réglages du calque (double-clic sur le calque), à côté de Max Power. Supposé."
+      en: "Layer settings (double-click on the layer), next to Max Power. Assumed."
+    effect:
+      fr: >-
+        Au Fab Lab : ne pas la changer. Sur la machine, elle sert là où la tête ralentit
+        (angles) : comportement habituel des contrôleurs Ruida, supposé, non vérifié sur la BRM.
+        Au panneau, la touche Min Power règle la puissance minimale du calque choisi. Dans le
+        simulateur, elle ne change pas le résultat (seule Max Power compte).
+      en: >-
+        At the Fab Lab: do not change it. On the machine, it is used where the head slows
+        down (corners): usual behavior of Ruida controllers, assumed, not checked on the BRM.
+        On the panel, the Min Power key sets the minimum power of the selected layer. In the
+        simulator, it does not change the result (only Max Power counts).
+    source:
+      fr: "[FL] §4 (ne pas changer Power Min) ; [M p.32-33] (touche) ; rôle aux angles : supposé"
+      en: "[FL] §4 (do not change Power Min); [M p.32-33] (key); role at corners: assumed"
+    keys: [min_power]
+  - id: passes
+    english: Pass Count (Number of Passes)
+    french: {fr: Nombre de passages, en: how many times the line is done}
+    lightburn:
+      fr: "Réglages du calque (double-clic sur le calque). Supposé."
+      en: "Layer settings (double-click on the layer). Assumed."
+    effect:
+      fr: >-
+        Le trait est refait autant de fois. Dans le simulateur, l'énergie des passages
+        s'additionne (supposé).
+      en: >-
+        The line is done again that many times. In the simulator, the energy of the passes
+        adds up (assumed).
+    source:
+      fr: "[FL] §4 ; somme des passages : supposé"
+      en: "[FL] §4; sum of the passes: assumed"
+    keys: []
+  - id: mode
+    english: Mode (Line / Fill)
+    french:
+      fr: Mode du calque (ligne / remplissage)
+      en: follow the lines, or sweep the inside of the shapes
+    lightburn:
+      fr: "Fenêtre « Cuts / Layers », colonne Mode. Supposé."
+      en: "“Cuts / Layers” window, Mode column. Assumed."
+    effect:
+      fr: >-
+        Line : la tête suit le dessin (découpe ou gravure vectorielle). Fill : la tête balaie
+        l'intérieur des formes ligne par ligne (gravure matricielle) ; un calque Fill ne
+        découpe pas.
+      en: >-
+        Line: the head follows the drawing (vector cut or engraving). Fill: the head sweeps
+        the inside of the shapes line by line (raster engraving); a Fill layer does not cut.
+    source: "[FL] §4"
+    keys: []
+  - id: output
+    english: Output
+    french: {fr: Sortie (calque envoyé ou non), en: layer sent or not}
+    lightburn:
+      fr: "Fenêtre « Cuts / Layers », colonne Output. Supposé."
+      en: "“Cuts / Layers” window, Output column. Assumed."
+    effect:
+      fr: "Sur off, la couleur n'est pas envoyée : elle n'est pas découpée."
+      en: "When off, the color is not sent: it is not cut."
+    source: "[FL] §4"
+    keys: []
+  - id: air
+    english: Air Assist
+    french: {fr: Air assisté, en: jet of air on the cutting point}
+    lightburn:
+      fr: "Fenêtre « Cuts / Layers », colonne Air, ou réglages du calque. Supposé."
+      en: "“Cuts / Layers” window, Air column, or layer settings. Assumed."
+    effect:
+      fr: >-
+        Un jet d'air souffle sur le point de coupe. Dans le simulateur, sans air, les bords
+        brûlent plus tôt (supposé).
+      en: >-
+        A jet of air blows on the cutting point. In the simulator, without air, the edges
+        burn sooner (assumed).
+    source: {fr: "modèle du simulateur (supposé)", en: "simulator model (assumed)"}
+    keys: []
+  - id: start_from
+    english: Start From
+    french: {fr: Point de départ du travail, en: starting point of the job}
+    lightburn:
+      fr: "Fenêtre « Laser », liste Start From. Supposé."
+      en: "“Laser” window, Start From list. Assumed."
+    effect:
+      fr: >-
+        Au Fab Lab : Absolute Coords (le zéro de la machine) ; la touche Origin ne change alors
+        pas la place du travail. Current Position : le travail part de la position de la tête.
+        User Origin : il part du point fixé par la touche Origin du panneau. Avec ces deux
+        derniers, le point Job Origin (la grille à côté de Start From) choisit quel coin du
+        dessin se place sur ce point (supposé).
+      en: >-
+        At the Fab Lab: Absolute Coords (the machine zero); the Origin key then does not
+        change the place of the job. Current Position: the job starts from the position of
+        the head. User Origin: it starts from the point set with the Origin key of the panel.
+        With these last two, the Job Origin point (the grid next to Start From) chooses which
+        corner of the drawing is placed on this point (assumed).
+    source:
+      fr: "[FL] §4 (Absolute Coords) ; [FL+] (trois origines, Job Origin)"
+      en: "[FL] §4 (Absolute Coords); [FL+] (three origins, Job Origin)"
+    keys: [origin]
+  - id: frame
+    english: Frame
+    french: {fr: Cadrage, en: tracing the frame of the job}
+    lightburn:
+      fr: "Fenêtre « Laser », bouton Frame. Supposé."
+      en: "“Laser” window, Frame button. Assumed."
+    effect:
+      fr: >-
+        La tête parcourt le cadre du travail, laser éteint (supposé) : on vérifie qu'il tient
+        sur la plaque avant de découper. Le Frame de LightBurn cadre le dessin ouvert ; la
+        touche Frame du panneau cadre le travail chargé dans la machine (supposé).
+      en: >-
+        The head traces the frame of the job, laser off (assumed): you check that it fits on
+        the sheet before cutting. The Frame of LightBurn frames the open drawing; the Frame
+        key of the panel frames the job loaded in the machine (assumed).
+    source:
+      fr: "[FL] §4 ; [M p.32-33]"
+      en: "[FL] §4; [M p.32-33]"
+    keys: [frame]
+  - id: preview
+    english: Preview
+    french: {fr: Aperçu, en: preview of the job}
+    lightburn:
+      fr: "Barre d'outils, bouton Preview (aperçu du travail). Supposé."
+      en: "Toolbar, Preview button (preview of the job). Assumed."
+    effect:
+      fr: "Montre le parcours et le temps estimé du travail avant de l'envoyer."
+      en: "Shows the path and the estimated time of the job before sending it."
+    source: "[FL] §4"
+    keys: []
+  - id: autofocus
+    english: Focus
+    french: {fr: Mise au point automatique, en: automatic focusing}
+    lightburn:
+      fr: >-
+        Au Fab Lab : touche Focus du panneau, puis Enter [FL]. LightBurn a peut-être un bouton
+        Focus Z (fenêtre Move). Supposé.
+      en: >-
+        At the Fab Lab: Focus key of the panel, then Enter [FL]. LightBurn may have a
+        Focus Z button (Move window). Assumed.
+    effect:
+      fr: >-
+        Le lit amène la surface du matériau au point de focale. Sur la machine, mal focalisé,
+        le trait est plus large et traverse moins bien. Dans le simulateur (simplification) :
+        sans autofocus, rien ne traverse. Ne plus bouger le lit (Z+, Z−) après l'autofocus,
+        sinon il est à refaire. Obligatoire avant la découpe au Fab Lab.
+      en: >-
+        The bed brings the surface of the material to the focal point. On the machine, out
+        of focus, the line is wider and cuts through less well. In the simulator
+        (simplification): without autofocus, nothing cuts through. Do not move the bed
+        (Z+, Z−) after the autofocus, or it must be done again. Required before cutting at
+        the Fab Lab.
+    source:
+      fr: "[FL] §4 ; touche Focus absente du manuel (à confirmer)"
+      en: "[FL] §4; Focus key not in the manual (to be confirmed)"
+    keys: [focus]

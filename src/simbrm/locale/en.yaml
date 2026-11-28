@@ -1,0 +1,934 @@
+# English texts of the simulator: "French text of the code" → English text.
+# One entry per text passed to tr() or marked N_() in src/simbrm; tests/test_language.py
+# checks that none is missing, none is extra and the {names} are the same.
+# LightBurn and Ruida controller vocabulary: Cut, Fill, Line, Speed, Max Power,
+# Min Power, Interval, Frame, Focus, Air Assist, Start From, Absolute Coords, User Origin.
+# The machine panel and screen stay in English in both languages: they are not here.
+' (flou, supposé)': ' (out of focus, assumed)'
+' (pause)': ' (paused)'
+' : bandes non détachées ({outcome})': ': strips not detached ({outcome})'
+' : {measured:.2f} mm mesurés, kerf {kerf:.3f} mm': ': {measured:.2f} mm measured, kerf {kerf:.3f} mm'
+' : écart de mise au point {offset:+.1f} mm': ': focus offset {offset:+.1f} mm'
+' ; ': '; '
+' ; plaque après {count} découpes : {result}': '; sheet after {count} cuts: {result}'
+' ; écrivez par exemple 1000 ou 1.0e3': ; write for example 1000 or 1.0e3
+' Bords brûlés : le kerf est plus large qu''avec un bon réglage.': ' Burnt edges: the kerf is wider than with a good setting.'
+' Cause : autofocus pas fait au lancement : Focus puis Enter (tête au milieu de la ligne), puis regraver.': ' Cause: autofocus not done at start: Focus then Enter (head at the middle of the line), then engrave again.'
+' ou ': ' or '
+' — {count} avertissement(s) : {first}': ' — {count} warning(s): {first}'
+'&Aide': '&Help'
+'&Calibration': '&Calibration'
+'&Dimensions et position…': '&Size and position…'
+'&Effacer le travail du plateau': '&Clear job from bed'
+'&Fiches des paramètres…': '&Parameter sheets…'
+'&Fichier': '&File'
+'&Grille de test matériau…': Material test &grid…
+'&Journal': L&og
+'&Liaison': '&Link'
+'&Lire la rampe (loupe)': '&Read the ramp (magnifier)'
+'&Mesurer le peigne (pied à coulisse)': '&Measure the comb (caliper)'
+'&Nouvelle plaque': '&New sheet'
+'&Ouvrir un fichier .rd…': '&Open .rd file…'
+'&Peigne de kerf…': '&Kerf comb…'
+'&Plaque': '&Sheet'
+'&Raccourcis clavier…': '&Keyboard shortcuts…'
+'&Rampe de focale…': '&Focus ramp…'
+'&Rapport de séance (HTML)…': Session &report (HTML)…
+'&Scores et essais…': '&Scores and runs…'
+(aucun matériau): (no material)
+(aucun): (none)
+(aucune): (none)
+', après {count} découpes sur la plaque': ', after {count} cuts on the sheet'
+', intervalle {interval:g} mm': ', interval {interval:g} mm'
+', sans air assisté': ', without air assist'
+', sans autofocus': ', without autofocus'
+', × {passes} passages': ', × {passes} passes'
+'[FL] guide de formation du fab lab §4 (130 × 90 cm, Absolute Coords) ; gravité supposée': '[FL] fab lab training guide §4 (130 × 90 cm, Absolute Coords); severity assumed'
+'[FL] guide de formation du fab lab §4 (« ne pas changer Power Min ») ; gravité supposée': '[FL] fab lab training guide §4 (“do not change Power Min”); severity assumed'
+'[FL] guide de formation du fab lab §4 (« obligatoire avant la découpe »)': '[FL] fab lab training guide §4 (“required before cutting”)'
+'[FL] guide de formation du fab lab §4 (« Output sur off = couleur non découpée ») ; règle et gravité supposées': '[FL] fab lab training guide §4 (“Output off = color not cut”); rule and severity assumed'
+'[FL] guide de formation du fab lab §4 ; arrêt d''urgence : [M p.35-43]': '[FL] fab lab training guide §4; emergency stop: [M p.35-43]'
+'[M p.32-33] touche Origin ; [FL+] guide avancé du fab lab (origines) ; refus supposé': '[M p.32-33] Origin key; [FL+] fab lab advanced guide (origins); refusal assumed'
+'[SIM] plaques virtuelles ; gravité supposée': '[SIM] virtual sheets; severity assumed'
+'[SIM] air assisté ; effet et gravité supposés': '[SIM] air assist; effect and severity assumed'
+'[SIM] extraction temporisée ; durée de 20 s et gravité supposées': '[SIM] timed extraction; 20 s duration and severity assumed'
+'[SIM] vitesse max conseillée BRM ; gravité supposée': '[SIM] BRM recommended max speed; severity assumed'
+'[SIM] gravité supposée (sécurité : fumées)': '[SIM] severity assumed (safety: fumes)'
+accès refusé (droits de lecture): access denied (read permission)
+'accélération invalide : {acceleration:g} mm/s²': 'invalid acceleration: {acceleration:g} mm/s²'
+Action: Action
+action « {action} » non disponible: action “{action}” not available
+aiguille levée (le laser tire): needle up (laser firing)
+air: air
+air assisté: air assist
+air assisté allumé pour le calque (rdjob.py:1001): Air Assist on for the layer (rdjob.py:1001)
+'air assisté coupé : les bords risquent de brûler': 'air assist off: the edges may burn'
+air assisté coupé pour le calque (rdjob.py:999): Air Assist off for the layer (rdjob.py:999)
+ajout au tableau de copies (rdjob.py:1196): array add (rdjob.py:1196)
+ajout aux copies de l'élément (rdjob.py:1322): element copies add (rdjob.py:1322)
+alarme: alarm
+'allumage impossible : arrêt d''urgence enclenché (le déverrouiller d''un quart de tour)': 'power-on not possible: emergency stop pressed (release it with a quarter turn)'
+'allumage impossible : mettre sur « on » : {missing}': 'power-on not possible: switch to “on”: {missing}'
+allumer: power on
+Allumer l'air assisté avant de lancer la découpe.: Turn on air assist before starting the cut.
+Allumer l'extracteur avant de lancer la découpe.: Turn on the fume extractor before starting the cut.
+Amener la tête au coin voulu de la plaque, puis appuyer sur Origin.: Move the head to the chosen corner of the sheet, then press Origin.
+'Ampèremètre 1 : {needle} — ampèremètre 2 : au repos': 'Ammeter 1: {needle} — ammeter 2: at rest'
+? 'Ampèremètres du panneau latéral (p.15) : courant du tube laser. Supposé : un seul tube simulé ; pas de valeur en mA (aucune source).'
+: 'Side panel ammeters (p.15): laser tube current. Assumed: a single tube is simulated; no value in mA (no source).'
+'appareil du calque : 0 (rdjob.py:995)': 'layer device: 0 (rdjob.py:995)'
+Appuyer sur Reset, puis sur Enter (procédure du Fab Lab).: Press Reset, then Enter (Fab Lab procedure).
+'après l''arrêt d''urgence : Enter efface le message, puis HOME et Enter (prise de référence)': 'after the emergency stop: Enter clears the message, then HOME and Enter (homing)'
+'après un arrêt d''urgence : le déverrouiller, puis le {button} du panneau latéral, puis Enter (provisoire, à confirmer)': 'after an emergency stop: release it, then press the {button} of the side panel, then Enter (provisional, to be confirmed)'
+? 'Après une découpe, l''extracteur aspire encore les fumées un moment (extraction temporisée) : ouvrir le capot trop tôt, ou couper l''extracteur, les laisse sortir.'
+: 'After a cut, the fume extractor still extracts the fumes for a while (timed extraction): opening the lid too early, or turning off the extractor, lets them out.'
+Après {count} découpes sur la plaque (énergie cumulée).: After {count} cuts on the sheet (cumulative energy).
+'arc défini par R non géré : tracé en ligne droite': 'arc defined by R not supported: drawn as a straight line'
+'arc incohérent : rayons de début et de fin écartés de {gap:.3f} mm': 'inconsistent arc: start and end radii differ by {gap:.3f} mm'
+'arc sans X ni Y : ignoré': 'arc without X or Y: ignored'
+? 'ARRÊT
+
+  D''URGENCE'
+: 'EMERGENCY
+
+  STOP'
+arrêt d'urgence enclenché: emergency stop pressed
+? 'arrêt d''urgence enfoncé : le déverrouiller d''un quart de tour, puis le bouton reset n° 2 du panneau latéral, Enter (efface le message), HOME et Enter (prise de référence)'
+: 'emergency stop pressed: release it with a quarter turn, then reset button no. 2 on the side panel, Enter (clears the message), HOME and Enter (homing)'
+Arrêter: Stop
+Arrêter (LightBurn): Stop (LightBurn)
+aspiration haute (gravure): upper extraction outlet (engraving)
+Attendre la fin de l'extraction, capot fermé et extracteur allumé.: Wait for the end of the extraction, lid closed and fume extractor on.
+attente Enter: waiting for Enter
+attention: warning
+'Attention : la ligne a traversé ({outcome}) ; une rampe se grave légèrement (moins de puissance ou plus de vitesse).': 'Warning: the line cut through ({outcome}); a ramp is engraved lightly (less power or more speed).'
+au repos: at rest
+Au-delà de la vitesse conseillée, la découpe risque de ne pas traverser.: Above the recommended speed, the cut may not cut through.
+au-dessus de 0 et jusqu'à {high} {unit}: above 0 and up to {high} {unit}
+aucun calque: no layer
+'aucun champ à remplir : ouvrir d''abord Speed, Max Power ou Min Power': 'no field to fill: open Speed, Max Power or Min Power first'
+aucun Frame avant Start: no Frame before Start
+aucun menu « Axis reset » ouvert: no “Axis reset” menu open
+aucun mouvement à suivre: no motion to follow
+Aucun travail chargé.: No job loaded.
+aucun travail reçu: no job received
+Aucun travail sur le plateau.: No job on the bed.
+aucune action faite: no action done
+Aucune alerte.: No alerts.
+aucune découpe allée jusqu'au bout: no cut ran to the end
+aucune découpe lancée: no cut started
+'autofocus impossible : faites d''abord Reset puis Enter': 'autofocus not possible: press Reset then Enter first'
+'autofocus impossible : la tête n''est pas au-dessus de la plaque (vide) ; placer la tête sur le matériau': 'autofocus not possible: the head is not above the sheet (empty bed); place the head over the material'
+'autofocus impossible : plaque de {thickness:g} mm trop épaisse pour la course du lit': 'autofocus not possible: {thickness:g} mm sheet too thick for the bed travel'
+'Autofocus non fait : le faisceau est flou (supposé).': 'Autofocus not done: the beam is out of focus (assumed).'
+'autofocus pas fait au lancement : Focus puis Enter, puis redécouper.': 'autofocus not done at start: Focus then Enter, then cut again.'
+? 'Avant d''envoyer un travail (guide du Fab Lab). ✓ fait, ✗ à faire, ? à vérifier dans LightBurn. Double-clic : la fiche du point.'
+: 'Before sending a job (Fab Lab guide). ✓ done, ✗ to do, ? to check in LightBurn. Double-click: the item''s parameter sheet.'
+Avant envoi: Before sending
+Baisser la vitesse du calque dans LightBurn, sous la vitesse conseillée de la machine.: Lower the layer speed in LightBurn, below the recommended speed of the machine.
+Bandes: Strips
+bandes d'au moins {width:g} mm de large, longueur positive: strips at least {width:g} mm wide, positive length
+? 'Bandes serrées : {measured} mm au pied à coulisse, pour {pieces} bandes de {piece:g} mm ({nominal:g} mm prévus). Calculez le kerf, puis « Vérifier ».'
+: 'Strips pressed together: {measured} mm with the caliper, for {pieces} strips of {piece:g} mm ({nominal:g} mm planned). Calculate the kerf, then “Check”.'
+'bandes serrées de {nominal:g} mm : plus que la course du pied à coulisse ({caliper:g} mm)': 'strips pressed together {nominal:g} mm: more than the caliper range ({caliper:g} mm)'
+Bandes serrées mesurées, kerf calculé: Strips pressed together and measured, kerf calculated
+'Barre d''outils : Frame, Start/Pause, Stop, comme les touches du panneau': 'Toolbar: Frame, Start/Pause, Stop, like the panel keys'
+bloquante: blocking
+borne max étendue d'un calque (rdjob.py:1262): layer extended max bound (rdjob.py:1262)
+borne min étendue d'un calque (rdjob.py:1257): layer extended min bound (rdjob.py:1257)
+bouton d'allumage: power button
+'Bouton reset n° 2 : allume la machine ; après un arrêt d''urgence déverrouillé, réalimente (p.43)': 'Reset button no. 2: switches the machine on; after a released emergency stop, restores power (p.43)'
+brûlé: burnt
+c'est un dossier, pas un fichier: it is a folder, not a file
+cadrage: framing
+Cadrage: Framing
+cadre parcouru jusqu'au bout: frame traced to the end
+Cadrer (LightBurn): Frame (LightBurn)
+Cale: Shim
+Cale de {rise} mm sous la fin de la ligne (côté X+).: Shim of {rise} mm under the end of the line (X+ side).
+Calibration: Calibration
+Calque: Layer
+calque découpé (Line), pas gravé (Fill): layer cut (Line), not engraved (Fill)
+'calque Fill : c''est une gravure, pas une découpe': 'Fill layer: this is an engraving, not a cut'
+calque gravé (Fill), pas découpé: layer engraved (Fill), not cut
+calque pas découpé: layer not cut
+calque pas gravé (vitesse nulle): layer not engraved (zero speed)
+calque {index} ({color}): layer {index} ({color})
+calque {index} ({color}, vide): layer {index} ({color}, empty)
+'calque {index} : aucun tracé à couper': 'layer {index}: no path to cut'
+'calque {index} : Fill, {spacing}, {speed:g} mm/s, {power:.0f} % → {result}': 'layer {index}: Fill, {spacing}, {speed:g} mm/s, {power:.0f} % → {result}'
+'calque {index} : Power Min {value:.1f} % au lieu de {expected:.1f} %': 'layer {index}: Min Power {value:.1f} % instead of {expected:.1f} %'
+'calque {index} : vitesse inconnue (F absent)': 'layer {index}: speed unknown (no F)'
+'calque {index} : vitesse {speed:g} mm/s > {limit:g} mm/s conseillés (si ce calque est une découpe)': 'layer {index}: speed {speed:g} mm/s > {limit:g} mm/s recommended (if this layer is a cut)'
+'calque {index} : {power:g} %': 'layer {index}: {power:g} %'
+'calque {index} : {settings} → {outcome}': 'layer {index}: {settings} → {outcome}'
+'calque {layer} : vitesse {speed:g} mm/s invalide pour une coupe': 'layer {layer}: speed {speed:g} mm/s invalid for a cut'
+'calque {layer} : vitesse {speed:g} mm/s, impossible de calculer le temps de coupe': 'layer {layer}: speed {speed:g} mm/s, cannot compute the cutting time'
+calque {layer} absent de la découpe: layer {layer} not in the cut
+? 'calque {layer} choisi : Z± autre calque, Enter réglages (Layer set), Speed / Max Power / Min Power pour ce calque, CL pour sortir'
+: 'layer {layer} selected: Z± other layer, Enter settings (Layer set), Speed / Max Power / Min Power for this layer, CL to leave'
+'calques {numbers} : vitesse > {limit:g} mm/s conseillés (si ce sont des découpes)': 'layers {numbers}: speed > {limit:g} mm/s recommended (if they are cuts)'
+capot fermé: lid closed
+capot ouvert / arrêt: lid open / stop
+'capot ouvert pendant l''extraction : attendre encore {left} s': 'lid open during extraction: wait {left} s more'
+'Ce calque est déclaré dans le fichier mais ne contient aucun tracé à couper : il ne sera pas découpé.': 'This layer is declared in the file but has no path to cut: it will not be cut.'
+'ce fichier ne ressemble pas à un fichier Ruida (.rd) : {unknown} commandes inconnues sur {total}': 'this file does not look like a Ruida file (.rd): {unknown} unknown commands out of {total}'
+Chaque paquet reçu ou envoyé est noté dans un fichier texte (étude du protocole): Every packet received or sent is written to a text file (protocol study)
+Charger d'abord la rampe (Calibration > Rampe de focale…), puis lancer la gravure.: Load the ramp first (Calibration > Focus ramp…), then start the engraving.
+Charger d'abord le peigne (Calibration > Peigne de kerf…), puis lancer la découpe.: Load the comb first (Calibration > Kerf comb…), then start the cut.
+charger un travail: load a job
+Choisir d'abord le matériau (« Contrôle et matériau »).: Choose the material first (“Checks and material”).
+Choisir la sortie de l'aspiration selon le travail (case « aspiration haute »).: Choose the extraction outlet for the job (“upper extraction outlet” box).
+Choisir le matériau (« Contrôle et matériau ») AVANT de découper, puis redécouper le peigne.: Choose the material (“Checks and material”) BEFORE cutting, then cut the comb again.
+Choisir le matériau (« Contrôle et matériau ») AVANT de graver, puis regraver la rampe.: Choose the material (“Checks and material”) BEFORE engraving, then engrave the ramp again.
+Choisir un matériau avant de couper.: Choose a material before cutting.
+Choisir une mission, puis « Commencer ».: Choose a mission, then “Start”.
+'CL : « Delete » seulement dans la fenêtre File (mémoire)': 'CL: “Delete” only in the File window (memory)'
+'Clavier : {keys}': 'Keyboard: {keys}'
+'Clic : enfoncer l''arrêt d''urgence ; clic à nouveau : le déverrouiller d''un quart de tour (p.43)': 'Click: press the emergency stop; click again: release it with a quarter turn (p.43)'
+Cliquer sur « Commencer la formation ».: Click “Start the training”.
+clé connue, l'histogramme se trompait: known key, the histogram was wrong
+'clé devinée ({how}) : {key}': 'key guessed ({how}): {key}'
+'clé USB : lecture non disponible': 'USB stick: reading not available'
+'clé USB : {folder}': 'USB stick: {folder}'
+Clé USB du panneau: Panel USB stick
+'clé « {key} » : une clé doit être un texte (ligne {line})': 'key “{key}”: a key must be a text (line {line})'
+clé « {key} » écrite deux fois (ligne {line}): key “{key}” written twice (line {line})
+'Coché : allumé (capot : fermé)': 'Checked: on (lid: closed)'
+'Coché : allumé. Pompe à air de 135 W (manuel d''installation BRM).': 'Checked: on. 135 W air pump (BRM installation manual).'
+? 'Coché : sortie haute de l''aspiration ouverte (gravure) ; décoché : sortie basse (découpe). Manuel d''installation BRM : aspiration de 550 m³ (par heure, supposé) à 15 mbar.'
+: 'Checked: upper extraction outlet open (engraving); unchecked: lower outlet (cutting). BRM installation manual: extraction of 550 m³ (per hour, assumed) at 15 mbar.'
+Coin de la grille, X: Grid corner, X
+Coin de la grille, Y: Grid corner, Y
+Coin du peigne, X: Comb corner, X
+Coin du peigne, Y: Comb corner, Y
+Coin, X: Corner, X
+Coin, Y: Corner, Y
+commande {number}: command {number}
+Commandes: Commands
+Commencer: Start
+Commencer la formation: Start the training
+Confirmer: Confirm
+contenu inconnu: unknown content
+Contrôle et matériau: Checks and material
+'Contrôleur d''erreurs :': 'Error checker:'
+'Contrôleur Ruida virtuel : LightBurn envoie ses travaux à l''adresse 127.0.0.1': 'Virtual Ruida controller: LightBurn sends its jobs to address 127.0.0.1'
+copies de l'élément (rdjob.py:1318): element copies (rdjob.py:1318)
+Corrections: Corrections
+'coupe sans vitesse F : le simulateur refusera Start': 'cut without F speed: the simulator will refuse Start'
+Côté d'un carré: Square side
+de 0 à {high} {unit}: from 0 to {high} {unit}
+dernier numéro d'élément (rdjob.py:1276): last element number (rdjob.py:1276)
+dernier numéro de nom d'élément (rdjob.py:1279): last element name number (rdjob.py:1279)
+Descendre un peu le lit (Z−), placer la tête au-dessus du matériau, puis Focus et Enter.: Lower the bed a little (Z−), place the head above the material, then Focus and Enter.
+'dialogue ouvert : Enter (Ok) ou Esc (Exit) d''abord': 'dialog open: Enter (Ok) or Esc (Exit) first'
+données hors commande: data outside a command
+Début de la ligne, X: Line start, X
+Début de la ligne, Y: Line start, Y
+début du tableau de copies (rdjob.py:1268): array start (rdjob.py:1268)
+décalage d'affichage (rdjob.py:1286): display offset (rdjob.py:1286)
+décalage de calque (rdjob.py:1248): layer offset (rdjob.py:1248)
+décalage de plume (rdjob.py:1244): pen offset (rdjob.py:1244)
+décalage du laser 2 désactivé (rdjob.py:1005): laser 2 offset disabled (rdjob.py:1005)
+découpe: cutting
+Découpe: Cutting
+'découpe avec la sortie haute de l''aspiration : ouvrir la sortie basse (calques Line pris pour une découpe, supposé)': 'cutting with the upper extraction outlet: open the lower outlet (Line layers taken as a cut, assumed)'
+découpe de ({x0:g} ; {y0:g}) à ({x1:g} ; {y1:g}) mm, plaque de ({sx0:g} ; {sy0:g}) à ({sx1:g} ; {sy1:g}) mm: cut from ({x0:g}, {y0:g}) to ({x1:g}, {y1:g}) mm, sheet from ({sx0:g}, {sy0:g}) to ({sx1:g}, {sy1:g}) mm
+découpe par blocs (rdjob.py:1282): block cutting (rdjob.py:1282)
+Découper d'abord le peigne jusqu'au bout (Start).: Cut the comb first, to the end (Start).
+délai d'allumage du laser (rdjob.py:886): laser on delay (rdjob.py:886)
+délai d'extinction du laser (rdjob.py:889): laser off delay (rdjob.py:889)
+démarrage du tube laser (rdjob.py:1012): laser tube start (rdjob.py:1012)
+Déplacement: Jogging
+déplacement hors de la zone de travail: move outside the work area
+'déplacement impossible : faites d''abord Reset puis Enter': 'move not possible: press Reset then Enter first'
+'déplacement impossible : vitesse {speed:g} mm/s': 'move not possible: speed {speed:g} mm/s'
+déplacement manuel: jogging
+'déplacement non simulé : {raw}': 'move not simulated: {raw}'
+? Déplacer la plaque (glisser sur le plateau, menu Plaque) ou le dessin dans LightBurn ; en User Origin, reposer l'origine (flèches, Origin).
+: Move the sheet (drag it on the bed, Sheet menu) or the drawing in LightBurn; in User Origin, set the origin again (arrows, Origin).
+déplacer la tête: move the head
+Déplacer le dessin dans LightBurn pour qu'il tienne dans le plateau (Start From = Absolute Coords).: Move the drawing in LightBurn so that it fits on the bed (Start From = Absolute Coords).
+déplacer le lit: move the bed
+Effacer le travail: Clear job
+'Effacer le travail : pas maintenant (machine {state}).': 'Clear job: not now (machine {state}).'
+Effacer le travail du plateau ?: Clear job from bed?
+? 'ENFONCÉ
+
+  (déverrouiller)'
+: 'PRESSED
+
+  (release)'
+Enregistrer les é&changes avec LightBurn: '&Record exchanges with LightBurn'
+envoi de LightBurn: sent from LightBurn
+envoi de LightBurn {name} ({time}): sent from LightBurn {name} ({time})
+erreur de lecture ({error}): read error ({error})
+Erreur inattendue: Unexpected error
+Erreurs (actions refusées par la machine): Errors (actions refused by the machine)
+Espace entre carrés: Gap between squares
+espacement du tableau de copies (rdjob.py:1212): array spacing (rdjob.py:1212)
+'Essais de découpe :': 'Cutting runs:'
+Essais de découpe et de gravure, réglages: Cutting and engraving runs, settings
+Examen (sans aide): Exam (no help)
+Examen ({titles}): Exam ({titles})
+'Examen : les missions de l''examen à la suite, sans aide': 'Exam: the exam missions one after another, without help'
+'Examen : {points} / {total}': 'Exam: {points} / {total}'
+Examen interrompu ({titles}): Exam interrupted ({titles})
+Examen terminé.: Exam finished.
+Examen, mission {number} / {count}: Exam, mission {number} / {count}
+extracteur: fume extractor
+extracteur coupé pendant l'extraction ({left} s restantes): fume extractor off during extraction ({left} s left)
+extraction encore {seconds} s: extraction for {seconds} s more
+fait: done
+fait {count} fois: done {count} times
+'fenêtre « Layer set » ouverte : Enter (Ok) ou Esc (Exit) d''abord': '“Layer set” window open: Enter (Ok) or Esc (Exit) first'
+Fermer: Close
+fiches: parameter sheets
+Fiches des paramètres: Parameter sheets
+fichier en clair: unscrambled file
+fichier introuvable: file not found
+fichier n° {number} absent de la mémoire: file no. {number} not in memory
+fichier vide: empty file
+Fichiers Ruida (*.rd);;Tous les fichiers (*): Ruida files (*.rd);;All files (*)
+fin: finished
+Fin: End
+'Fin : durée {duration}': 'Done: duration {duration}'
+fin du tableau de copies (rdjob.py:1270): array end (rdjob.py:1270)
+formation: guided training
+Formation: Training
+Formation guidée: Guided training
+'Formation impossible à commencer : {error}': 'Cannot start the training: {error}'
+'Formation terminée : toutes les étapes sont faites.': 'Training finished: all steps are done.'
+Frame avant de découper: Frame before cutting
+'G-code : pas de Power Min dans le fichier, prise égale à la puissance S': 'G-code: no Min Power in the file, set equal to the S power'
+? 'Gestes supposés (à confirmer sur la BRM) : {assumed}
+
+
+  '
+: 'Assumed steps (to be confirmed on the BRM): {assumed}
+
+
+  '
+Graver d'abord la rampe jusqu'au bout (Start).: Engrave the ramp first, to the end (Start).
+'gravure avec la sortie basse de l''aspiration : ouvrir la sortie haute': 'engraving with the lower extraction outlet: open the upper outlet'
+gravé: engraved
+gravé (profondeur non simulée): engraved (depth not simulated)
+gravé, brûlé: engraved, burnt
+gravé, flou (supposé): engraved, out of focus (assumed)
+'Grille de carrés : vitesse en colonnes, puissance en lignes': 'Grid of squares: speed in columns, power in rows'
+grille de test matériau: material test grid
+Grille de test matériau: Material test grid
+'Grille impossible : {error}': 'Grid not possible: {error}'
+'grille impossible : {error}': 'grid not possible: {error}'
+Guide de formation du fab lab pour la BRM: Fab lab training guide for the BRM
+h = (position / longueur − ½) × cale (+ = plus haut). Donnez h, puis « Vérifier ».: h = (position / length − ½) × shim (+ = higher). Enter h, then “Check”.
+Hauteur: Height
+Hauteur de la cale: Shim height
+'hauteur de la cale : de 1 à 30 mm': 'shim height: from 1 to 30 mm'
+Heure: Time
+'Horloge accélérée : 1 s réelle = 10 s simulées': 'Fast clock: 1 real s = 10 simulated s'
+hors mission ({time}): outside a mission ({time})
+hors tension: 'off'
+'impossible d''ouvrir {name} : fichier trop gros ({limit})': 'cannot open {name}: file too large ({limit})'
+'impossible d''ouvrir {name} : {reason}': 'cannot open {name}: {reason}'
+inconnue: unknown
+info: info
+Insérer une &clé USB (dossier)…: Insert &USB stick (folder)…
+Intervalle: Interval
+intervalle inconnu: interval unknown
+intervalle inconnu (pas de lignes de balayage): interval unknown (no scan lines)
+intervalle {interval:g} mm: interval {interval:g} mm
+Journal des essais et des scores: Log of runs and scores
+'journal désactivé : {error}': 'log disabled: {error}'
+Juste: Right
+Kerf = ({nominal:g} − {measured}) / {pieces} = {kerf} mm. {note}: Kerf = ({nominal:g} − {measured}) / {pieces} = {kerf} mm. {note}
+kerf inconnu pour « {material} » (materials.yaml): kerf unknown for “{material}” (materials.yaml)
+'L''air assisté chasse les flammes et les fumées du trait : sans lui, les bords brûlent plus tôt et la lentille se salit.': 'Air assist blows the flames and fumes away from the line: without it, the edges burn sooner and the lens gets dirty.'
+? 'L''aspiration a deux sorties : la basse aspire sous la plaque pendant la découpe, la haute aspire au-dessus pendant la gravure.'
+: 'The extraction has two outlets: the lower one extracts below the sheet during cutting, the upper one extracts above it during engraving.'
+l'autofocus n'est pas fait: autofocus is not done
+'l''autofocus n''est pas fait (position du lit inconnue : faire Reset puis Enter)': 'autofocus is not done (bed position unknown: press Reset then Enter)'
+l'extracteur est éteint: the fume extractor is off
+la focale est {gap} mm au-dessous de la surface (le lit devrait descendre de {gap} mm).: the focus is {gap} mm below the surface (the bed should go down by {gap} mm).
+la focale est {gap} mm au-dessus de la surface (le lit devrait monter de {gap} mm).: the focus is {gap} mm above the surface (the bed should go up by {gap} mm).
+la grille ({width:g} × {height:g} mm depuis ({x0:g} ; {y0:g})) sort de la zone de travail {x:g} × {y:g} mm: the grid ({width:g} × {height:g} mm from ({x0:g}, {y0:g})) goes outside the work area {x:g} × {y:g} mm
+la ligne ({length:g} mm) sort de la zone de travail {x:g} × {y:g} mm: the line ({length:g} mm) goes outside the work area {x:g} × {y:g} mm
+la mise au point est bonne.: the focus is right.
+'La plaque a changé depuis la découpe : redécouper le peigne.': 'The sheet has changed since the cut: cut the comb again.'
+'La plaque a changé depuis la gravure : regraver la rampe.': 'The sheet has changed since the engraving: engrave the ramp again.'
+la prise de référence n'est pas faite: homing is not done
+? La tête ne peut pas sortir de la zone de travail ; dans le simulateur, la machine se met en alarme (supposé pour la vraie BRM).
+: The head cannot leave the work area; in the simulator, the machine goes into alarm (assumed for the real BRM).
+Lancement impossible: Cannot start
+Largeur: Width
+Largeur d'une bande: Strip width
+Largeur du trait le long de la rampe: Line width along the ramp
+Le dossier choisi joue la clé USB du panneau (touche File): The chosen folder acts as the panel USB stick (File key)
+Le Fab Lab demande de ne pas changer Power Min.: The Fab Lab asks you not to change Min Power.
+le peigne ({width:g} × {height:g} mm) sort de la zone de travail {x:g} × {y:g} mm: the comb ({width:g} × {height:g} mm) goes outside the work area {x:g} × {y:g} mm
+Le résultat apparaît quand un calque est coupé.: The result appears when a layer is cut.
+'Le trait le plus fin est au bout de la ligne : la focale est hors de la rampe. Mettre une cale plus haute, puis regraver. ': 'The thinnest line is at the end of the line: the focus is outside the ramp. Use a higher shim, then engrave again. '
+'Les bandes ne se détachent pas ({outcome}) : {cause}': 'The strips do not come off ({outcome}): {cause}'
+? Les raccourcis des touches du panneau marchent dans toute la fenêtre, sauf quand une liste déroulante (le matériau) a le focus.
+: The panel key shortcuts work in the whole window, except when a drop-down list (the material) has the focus.
+LGPL v3, GPL ou licence commerciale: LGPL v3, GPL or commercial license
+'liaison LightBurn : erreur de réception ({error})': 'LightBurn link: reception error ({error})'
+'liaison LightBurn : {text}': 'LightBurn link: {text}'
+'liaison LightBurn : à l''écoute sur 127.0.0.1, port {port}': 'LightBurn link: listening on 127.0.0.1, port {port}'
+liaison LightBurn arrêtée: LightBurn link stopped
+? 'Liaison LightBurn impossible : le port {port} est déjà utilisé, sans doute par un autre simulateur ouvert. Fermez-le, puis cochez de nouveau « Liaison › Recevoir de LightBurn ».'
+: 'LightBurn link not possible: port {port} is already in use, probably by another open simulator. Close it, then check “Link › Receive from LightBurn” again.'
+? 'Liaison LightBurn impossible : le port {port} ne peut pas être ouvert sur cet ordinateur. Le détail est noté dans le journal technique.'
+: 'LightBurn link not possible: port {port} cannot be opened on this computer. The details are in the technical log.'
+liaison LightBurn rallumée (127.0.0.1, port {port}): LightBurn link back on (127.0.0.1, port {port})
+'Licence du simulateur : Apache License 2.0.': 'Simulator license: Apache License 2.0.'
+Ligne gravée sur une plaque inclinée: Line engraved on a tilted sheet
+'ligne {line} : {text}': 'line {line}: {text}'
+Liste « avant d'envoyer »: “Before sending” checklist
+Logiciels utilisés et licences: Software used and licenses
+Longueur: Length
+Longueur de la ligne: Line length
+'longueur de la ligne : de 20 à 500 mm': 'line length: from 20 to 500 mm'
+Longueur des bandes: Strip length
+longueur {length} au lieu de {size} ({name}): length {length} instead of {size} ({name})
+Loupe: Magnifier
+'Loupe : trouvez le trait le plus fin.': 'Magnifier: find the thinnest line.'
+'Machine : {state}': 'Machine: {state}'
+'machine éteinte : à refaire après l''allumage': 'machine off: do it again after power-on'
+'manque ou hors d''ordre : {action}': 'missing or out of order: {action}'
+Manuel BRM de la gamme standard et manuel d'installation de la BRM Pro 1300 (documents de BRM, non copiés ici): BRM manual for the standard range and BRM Pro 1300 installation manual (BRM documents, not copied here)
+Matériau: Material
+'Matériau : {name}, {thickness:g} mm d''épaisseur.': 'Material: {name}, {thickness:g} mm thick.'
+matériau n° {number}: material no. {number}
+'Matériau sur le plateau :': 'Material on the bed:'
+matériaux: materials
+'menu ouvert : Y± pour choisir, Enter, ou Esc pour revenir': 'menu open: Y± to choose, Enter, or Esc to go back'
+'Mesure impossible : {error}': 'Measurement not possible: {error}'
+'Mesures de kerf :': 'Kerf measurements:'
+miroir des copies de l'élément (rdjob.py:1325): element copies mirror (rdjob.py:1325)
+miroir du tableau de copies (rdjob.py:1199): array mirror (rdjob.py:1199)
+mission: mission
+Mission: Mission
+'Mission abandonnée : la formation guidée a commencé.': 'Mission abandoned: the guided training has started.'
+? 'Mission avec des gestes supposés, pas encore confirmés sur la BRM.
+
+
+  '
+: 'Mission with assumed steps, not yet confirmed on the BRM.
+
+
+  '
+'Mission commencée : {title}': 'Mission started: {title}'
+Mission corrigée (score à la fin de l'examen).: Mission graded (score at the end of the exam).
+'Mission corrigée : {title} — {points} / {total}': 'Mission graded: {title} — {points} / {total}'
+'Mission impossible à commencer : {error}': 'Cannot start the mission: {error}'
+Mission suivante: Next mission
+'mission {mission}, attendu {expected} : interrupteur « {key} » inconnu de cette machine ({known})': 'mission {mission}, expected item {expected}: switch “{key}” unknown on this machine ({known})'
+'mission {mission}, start : calque {layer} absent de {job}': 'mission {mission}, start: layer {layer} not in {job}'
+'mission {mission}, start : plaque : {error}': 'mission {mission}, start: sheet: {error}'
+Missions: Missions
+'Missions corrigées :': 'Graded missions:'
+Missions corrigées et essais de découpe: Graded missions and cutting runs
+missions enchaînées: missions one after another
+Missions et examen: Missions and exam
+Missions, essais, réglages et erreurs de la séance: Missions, runs, settings and errors of the session
+'MIT, Copyright (c) 2021 meerk40t : étude du protocole Ruida, code réécrit avec mention de la source': 'MIT, Copyright (c) 2021 meerk40t: study of the Ruida protocol, code rewritten with credit to the source'
+? Modèle du simulateur supposé (pente droite, faisceau gaussien, longueur de Rayleigh 1 mm non sourcée) ; à comparer à un vrai essai sur la BRM. Sur la vraie machine, un écart qui reste après l'autofocus vient du réglage de la distance de focale (lentille 50,8 mm, supposée), pas d'un autofocus à refaire.
+: Simulator model, assumed (straight slope, Gaussian beam, Rayleigh length 1 mm not sourced); compare with a real test on the BRM. On the real machine, an offset that remains after autofocus comes from the focal distance setting (lens 50.8 mm, assumed), not from an autofocus to redo.
+mot {word} ignoré: word {word} ignored
+Motif: Reason
+'Même matériau, plaque neuve : traits, marques, résultats et énergie cumulée effacés': 'Same material, new sheet: cut lines, marks, results and cumulative energy cleared'
+Nom anglais et français, place dans LightBurn, effet, source: English and French name, place in LightBurn, effect, source
+nom de l'élément (rdjob.py:1301): element name (rdjob.py:1301)
+Nombre de bandes: Number of strips
+'nombre de bandes : de 2 à 50': 'number of strips: from 2 to 50'
+nombre de bandes positif: number of strips must be positive
+Nombre de puissances: Number of powers
+Nombre de vitesses: Number of speeds
+'nombre de {name} : de 1 à {maximum}': 'number of {name}: from 1 to {maximum}'
+non: 'no'
+Non simulé pour l'instant: Not simulated yet
+Manuel d'installation BRM Pro 1300 ; rôle des sorties résumé et gravité supposés: BRM Pro 1300 installation manual; summary of the outlets' role and severity assumed
+numéro de l'élément (rdjob.py:1295): element number (rdjob.py:1295)
+numéro de l'élément courant (rdjob.py:1252): current element number (rdjob.py:1252)
+numéro du nom de l'élément (rdjob.py:1298): element name number (rdjob.py:1298)
+'octet {offset} : commande ignorée, {reason} : {raw}': 'byte {offset}: command ignored, {reason}: {raw}'
+'octet {offset} : vitesse négative ({speed} µm/s)': 'byte {offset}: negative speed ({speed} µm/s)'
+origine posée après le dernier Frame: origin set after the last Frame
+oui: 'yes'
+'Output : seules les couleurs à découper': 'Output: only the colors to cut'
+Ouvrir un fichier Ruida: Open a Ruida file
+Page HTML (*.html): HTML page (*.html)
+panneau: panel
+Panneau de la machine: Machine panel
+Panneau latéral (côté droit, manuel BRM p.15): Side panel (right side, BRM manual p.15)
+? 'Panneau latéral (manuel BRM p.15). Correspondance provisoire, à confirmer : clé n° 1 = interrupteur général, clé n° 3 = Laser Power, interrupteur n° 4 = Auxiliary ON, bouton n° 2 = Reset (Laser Power 1 ou 2 : à confirmer). Non simulés : l''autre Laser Power, Axis U / Axis Y, Auto/Manual (boutons de courant), prises Internet, Udisk, Mouse, PC.'
+: 'Side panel (BRM manual p.15). Provisional mapping, to be confirmed: key switch no. 1 = main switch, key switch no. 3 = Laser Power, switch no. 4 = Auxiliary ON, button no. 2 = Reset (Laser Power 1 or 2: to be confirmed). Not simulated: the other Laser Power, Axis U / Axis Y, Auto/Manual (current buttons), Internet, Udisk, Mouse and PC sockets.'
+'paquet identique au précédent : peut-être renvoyé deux fois': 'packet identical to the previous one: maybe sent twice'
+'paquet refusé : somme de contrôle fausse (NAK)': 'packet refused: wrong checksum (NAK)'
+paquets enregistrés dans {path}: packets recorded in {path}
+par histogramme: by histogram
+pas: no cut
+Pas de fiche pour « {shown} » (menu Aide › Fiches).: No parameter sheet for “{shown}” (Help › Parameter sheets menu).
+pas de plaque ou rien de découpé: no sheet or nothing cut
+Pas tout à fait: Not quite
+pas traversé: not cut through
+pas à pas: step by step
+Pas à pas: Step
+Passages: Passes
+pause: paused
+pause automatique de l'avance (rdjob.py:1215): feed auto pause (rdjob.py:1215)
+peigne de kerf: kerf comb
+Peigne de kerf: Kerf comb
+'Peigne de kerf :': 'Kerf comb:'
+'Peigne impossible : {error}': 'Comb not possible: {error}'
+'peigne impossible : {error}': 'comb not possible: {error}'
+'pente trop forte pour la loupe : la ligne doit faire au moins 10 fois la hauteur de la cale': 'slope too steep for the magnifier: the line must be at least 10 times the shim height'
+Pied à coulisse: Caliper
+Plaque: Sheet
+'Plaque : coin ramené à ({x:g} ; {y:g}) mm': 'Sheet: corner moved back to ({x:g}, {y:g}) mm'
+'Plaque : Ctrl + glisser = la déplacer sur le plateau': 'Sheet: Ctrl + drag = move it on the bed'
+'Plaque : pas de changement pendant une découpe.': 'Sheet: no change during a cut.'
+'Plaque : pas de déplacement pendant une découpe.': 'Sheet: no moving during a cut.'
+'Plaque : pas de nouvelle plaque pendant une découpe ou un cadrage.': 'Sheet: no new sheet during a cut or framing.'
+'Plaque : {name}, {width:g} × {height:g} mm — Ctrl + glisser pour la déplacer': 'Sheet: {name}, {width:g} × {height:g} mm — Ctrl + drag to move it'
+plaque d'au moins {size:g} × {size:g} mm: sheet of at least {size:g} × {size:g} mm
+'plaque de {width:g} × {height:g} mm : plus grande que le plateau {bed_x:g} × {bed_y:g} mm': '{width:g} × {height:g} mm sheet: larger than the bed {bed_x:g} × {bed_y:g} mm'
+'plaque impossible : {error}': 'sheet not possible: {error}'
+? 'Plaque inclinée : cale sous la FIN de la ligne (côté X+). Faites l''autofocus tête au MILIEU de la ligne, puis gravez la ligne le long de la pente.'
+: 'Tilted sheet: shim under the END of the line (X+ side). Do the head autofocus at the MIDDLE of the line, then engrave the line along the slope.'
+'Plaque neuve : {label}.': 'New sheet: {label}.'
+'Plateau : molette = zoom ; glisser = déplacer la vue ; double-clic = tout voir': 'Bed: wheel = zoom; drag = pan the view; double-click = fit all'
+'Plateau {x:g} × {y:g} mm — molette : zoom, glisser : déplacer, double-clic : tout voir': 'Bed {x:g} × {y:g} mm — wheel: zoom, drag: pan, double-click: fit all'
+Plus aucun travail chargé ; la machine reste allumée, la référence est gardée: No job loaded any more; the machine stays on, homing is kept
+plus de 64 Mo: over 64 MB
+point max de l'élément (rdjob.py:1309): element max point (rdjob.py:1309)
+point max du tableau de copies (rdjob.py:1192): array max point (rdjob.py:1192)
+point min de l'élément (rdjob.py:1305): element min point (rdjob.py:1305)
+point min du tableau de copies (rdjob.py:1188): array min point (rdjob.py:1188)
+'port {port} déjà utilisé : {error}': 'port {port} already in use: {error}'
+'port {port} indisponible : {error}': 'port {port} unavailable: {error}'
+Poser une plaque neuve (le trait coupé sera effacé) ?: Put a new sheet (the cut line will be cleared)?
+Position (mm)   Largeur du trait (mm): Position (mm)   Line width (mm)
+'position du lit inconnue : faire Reset puis Enter': 'bed position unknown: press Reset then Enter'
+'position du lit inconnue : faites Reset puis Enter, ou HOME, Z Axis Reset': 'bed position unknown: press Reset then Enter, or HOME, Z Axis Reset'
+? 'Pourquoi : {why}
+
+  Comment corriger : {fix}
+
+  Source : {source}'
+: 'Why: {why}
+
+  How to fix: {fix}
+
+  Source: {source}'
+Power Max: Max Power
+Power Min: Min Power
+Power Min non changée: Min Power not changed
+Procédure d'allumage du Fab Lab (guide du Fab Lab, §4): Fab Lab power-on procedure (Fab Lab guide, §4)
+profil: profile
+Profil officiel BRM de LightBurn et essais réels avec LightBurn 2.2.01: Official BRM profile in LightBurn and real tests with LightBurn 2.2.01
+'Protocole Ruida : étude du logiciel libre MeerK40t': 'Ruida protocol: study of the free software MeerK40t'
+prête: ready
+Puissance: Power
+puissance de traversée, laser 1 (rdjob.py:938): through power, laser 1 (rdjob.py:938)
+puissance de traversée, laser 2 (rdjob.py:941): through power, laser 2 (rdjob.py:941)
+puissance max du laser 2 d'un calque (rdjob.py:935): laser 2 max power of a layer (rdjob.py:935)
+puissance max du laser 2, calque courant (rdjob.py:902): laser 2 max power, current layer (rdjob.py:902)
+Puissance maximale: Maximum power
+puissance min du laser 2 d'un calque (rdjob.py:931): laser 2 min power of a layer (rdjob.py:931)
+puissance min du laser 2, calque courant (rdjob.py:898): laser 2 min power, current layer (rdjob.py:898)
+Puissance minimale: Minimum power
+'puissance trop faible pour traverser ({power:g} % < {minimum:g} %) : augmenter la puissance, puis redécouper.': 'power too low to cut through ({power:g} % < {minimum:g} %): increase the power, then cut again.'
+puissances: powers
+'puissances : il faut 0 < minimum ≤ maximum ≤ 100 %': 'powers: 0 < minimum ≤ maximum ≤ 100 % required'
+PySide6 et shiboken6 (Qt pour Python): PySide6 and shiboken6 (Qt for Python)
+Périphériques: Peripherals
+Qt 6 (fourni avec PySide6): Qt 6 (shipped with PySide6)
+Raccourcis clavier: Keyboard shortcuts
+Raccourcis des menus et des touches du panneau: Shortcuts of the menus and of the panel keys
+rampe de focale: focus ramp
+Rampe de focale: Focus ramp
+'Rampe de focale :': 'Focus ramp:'
+'Rampe impossible : {error}': 'Ramp not possible: {error}'
+'rampe impossible : {error}': 'ramp not possible: {error}'
+'Rampes de focale :': 'Focus ramps:'
+Rapport de séance: Session report
+'Rapport de séance écrit : {path}': 'Session report written: {path}'
+Rapport de séance — {title}: Session report — {title}
+'Rapport non écrit : journal illisible ({error})': 'Report not written: log unreadable ({error})'
+'Rapport non écrit : {error}': 'Report not written: {error}'
+Recevoir de &LightBurn (127.0.0.1): Receive from &LightBurn (127.0.0.1)
+Rectangle découpé en bandes, pour mesurer le kerf: Rectangle cut into strips, to measure the kerf
+refroidisseur: chiller
+refroidisseur arrêté / pause: chiller stopped / pause
+Remet la machine hors tension, puis guide chaque geste de la procédure du Fab Lab: Switches the machine off, then guides each step of the Fab Lab procedure
+Remettre Power Min à la valeur du Fab Lab dans LightBurn.: Set Min Power back to the Fab Lab value in LightBurn.
+Reprendre: Resume
+Reprendre (LightBurn): Resume (LightBurn)
+'reçu {values} ; valeur du Fab Lab à confirmer : ne pas la changer': 'received {values}; Fab Lab value to be confirmed: do not change it'
+'reçus : {received} ; une couleur absente est sur Output off': 'received: {received}; a missing color is on Output off'
+'Rien à calculer : les bandes ne se sont pas détachées.': 'Nothing to calculate: the strips did not come off.'
+'rien à noter : « {action} » jamais fait': 'nothing to grade: “{action}” never done'
+règle du simulateur (supposé): simulator rule (assumed)
+référence non faite: not homed
+répétition de l'avance (rdjob.py:1157): feed repeat (rdjob.py:1157)
+répétition du travail (rdjob.py:1150): job repeat (rdjob.py:1150)
+Résultat: Result
+'Résultat sur la plaque (calques coupés) :': 'Result on the sheet (cut layers):'
+'Sans autofocus, le faisceau n''est pas net sur le matériau : la découpe ne traverse pas ou brûle les bords.': 'Without autofocus, the beam is not sharp on the material: the cut does not cut through or burns the edges.'
+Sans extracteur, les fumées de découpe restent dans la machine et dans la salle.: Without the fume extractor, the cutting fumes stay in the machine and in the room.
+'Sans prise de référence, la machine ne sait pas où est la tête : elle refuse de bouger.': 'Without homing, the machine does not know where the head is: it refuses to move.'
+Score: Score
+'Score : {points} / {total}': 'Score: {points} / {total}'
+sens du tableau de copies (rdjob.py:1153): array direction (rdjob.py:1153)
+seuils de gravure inconnus pour « {material} »: engraving thresholds unknown for “{material}”
+Simulateur BRM: BRM simulator
+Simulateur BRM Pro 1300: BRM Pro 1300 simulator
+Simulateur — {name}: Simulator — {name}
+? Simulateur, sur PC, de la découpeuse laser BRM Pro 1300 d'un fab lab, alimenté par LightBurn, pour apprendre à utiliser la vraie machine. Ce n'est pas un produit de BRM ni de LightBurn ; ce qui est marqué « supposé » reste à vérifier sur la machine.
+: PC simulator of a fab lab's BRM Pro 1300 laser cutter, fed by LightBurn, to learn how to use the real machine. It is not a BRM or LightBurn product; what is marked “assumed” still has to be checked on the machine.
+'Source : {source}': 'Source: {source}'
+Sources: Sources
+Souris: Mouse
+Suspendre: Pause
+Suspendre (LightBurn): Pause (LightBurn)
+S{value} hors de 0-{limit}, borné: S{value} outside 0-{limit}, clamped
+Séance commencée le {start} ; rapport du {now}.: Session started on {start}; report of {now}.
+tableau de copies (rdjob.py:1170): array of copies (rdjob.py:1170)
+taille des carrés positive, espace positif ou nul: square size must be positive, gap positive or zero
+Taille et coin de la plaque posée sur le plateau: Size and corner of the sheet on the bed
+Terminer et corriger: Finish and grade
+'Touche du panneau ou champ de l''écran : clic droit = sa fiche': 'Panel key or screen field: right-click = its parameter sheet'
+touche Frame, et la laisser aller au bout: Frame key, and let it run to the end
+touche n° {number}: key no. {number}
+touche {key} du panneau: panel key {key}
+tout est juste: all correct
+Tout est juste.: All correct.
+Travail: Job
+travail: job
+'Travail effacé du plateau (la mémoire du panneau le garde : File › Delete).': 'Job cleared from the bed (the panel memory keeps it: File › Delete).'
+'travail en G-code : pas de couleurs ; Output à vérifier': 'G-code job: no colors; check Output'
+'travail en G-code : Power Min à vérifier dans LightBurn': 'G-code job: check Min Power in LightBurn'
+'travail en G-code : Start From à vérifier dans LightBurn': 'G-code job: check Start From in LightBurn'
+'travail en « User Origin » : origine non posée (touche Origin)': 'job in “User Origin”: origin not set (Origin key)'
+'travail hors de la plaque : ({x0:g} ; {y0:g}) – ({x1:g} ; {y1:g}) mm, plaque ({sx0:g} ; {sy0:g}) – ({sx1:g} ; {sy1:g}) mm': 'job outside the sheet: ({x0:g}, {y0:g}) – ({x1:g}, {y1:g}) mm, sheet ({sx0:g}, {sy0:g}) – ({sx1:g}, {sy1:g}) mm'
+travail hors de la zone de travail: job outside the work area
+'travail hors de la zone de travail : ({x0:g} ; {y0:g}) – ({x1:g} ; {y1:g}) mm, zone 0 – {area_x:g} × {area_y:g} mm': 'job outside the work area: ({x0:g}, {y0:g}) – ({x1:g}, {y1:g}) mm, area 0 – {area_x:g} × {area_y:g} mm'
+'travail reçu de LightBurn refusé : {refusal}': 'job received from LightBurn refused: {refusal}'
+travail reçu en Absolute Coords: job received in Absolute Coords
+'travail reçu en {name} : choisir Absolute Coords': 'job received in {name}: choose Absolute Coords'
+travail sans nom: untitled job
+'travail trop gros ({limit}) : réception abandonnée': 'job too large ({limit}): reception abandoned'
+traversé: cut through
+traversé, bords brûlés: cut through, burnt edges
+Trouvez le trait le plus fin ; sa hauteur par rapport au milieu est: Find the thinnest line; its height relative to the middle is
+? 'Un fichier de description de la machine est illisible, le simulateur ne peut pas démarrer.
+
+
+  {error}
+
+
+  Détail : {log}'
+: 'A machine description file cannot be read; the simulator cannot start.
+
+
+  {error}
+
+
+  Details: {log}'
+Un rectangle découpé en bandes ; le pied à coulisse donne le kerf.: A rectangle cut into strips; the caliper gives the kerf.
+? Un travail en « User Origin » part du point posé avec la touche Origin ; sans ce point, la machine ne sait pas où le placer (Start et Frame sont refusés, supposé).
+: A job in “User Origin” starts from the point set with the Origin key; without this point, the machine does not know where to place it (Start and Frame are refused, assumed).
+? 'Une erreur inattendue s''est produite. Le simulateur continue, mais la dernière action n''a peut-être pas abouti.
+
+
+  Cause : {kind} : {error}
+
+
+  Le détail est noté dans le journal technique :
+
+  {path}'
+: 'An unexpected error occurred. The simulator keeps running, but the last action may not have completed.
+
+
+  Cause: {kind}: {error}
+
+
+  The details are in the technical log:
+
+  {path}'
+? 'Une partie du travail tombe à côté de la plaque : le laser coupe dans le vide, sur le plateau ou sur la grille ; la pièce sera incomplète.'
+: 'Part of the job falls outside the sheet: the laser cuts into empty space, the bed or the grid; the piece will be incomplete.'
+'Une seule découpe par plaque : poser une plaque neuve (autre matériau, ou plaque déplacée), puis redécouper le peigne.': 'Only one cut per sheet: put a new sheet (another material, or sheet moved), then cut the comb again.'
+'Une seule gravure par plaque : poser une plaque neuve (autre matériau, ou plaque déplacée), puis regraver la rampe.': 'Only one engraving per sheet: put a new sheet (another material, or sheet moved), then engrave the ramp again.'
+valeur du Fab Lab sur chaque calque: Fab Lab value on every layer
+? Valeur du simulateur supposée (kerf du matériau pas encore mesuré sur la BRM) ; sur la vraie machine, le kerf varie aussi avec la focale, la vitesse et la puissance.
+: Simulator value, assumed (kerf of the material not yet measured on the BRM); on the real machine, the kerf also varies with the focus, the speed and the power.
+Version {version}: Version {version}
+Version, sources et licences: Version, sources and licenses
+Vitesse: Speed
+'Vitesse : une colonne par valeur ; puissance : une ligne par valeur.': 'Speed: one column per value; power: one row per value.'
+'vitesse de croisière invalide : {speed:g} mm/s': 'invalid cruise speed: {speed:g} mm/s'
+vitesse de découpe conseillée: recommended cutting speed
+vitesse de départ: start speed
+'vitesse de départ invalide : {speed:g} mm/s': 'invalid start speed: {speed:g} mm/s'
+Vitesse maximale: Maximum speed
+Vitesse minimale: Minimum speed
+vitesse positive, puissance de 0 à 100 %: positive speed, power from 0 to 100 %
+vitesse à vide: idle speed
+vitesses: speeds
+'vitesses : il faut 0 < minimum ≤ maximum': 'speeds: 0 < minimum ≤ maximum required'
+Votre kerf: Your kerf
+Vérifier: Check
+Vérifier dans LightBurn le contenu du calque et sa sortie (Output sur on) si on veut le découper.: Check the content of the layer and its output in LightBurn (Output on) if you want to cut it.
+'Z± : pas de fenêtre à changer ici': 'Z±: no window to switch here'
+Z−, tête sur la plaque, Focus puis Enter: Z−, head over the sheet, Focus then Enter
+'{button} sans effet : arrêt d''urgence enclenché (le déverrouiller d''un quart de tour)': '{button} has no effect: emergency stop pressed (release it with a quarter turn)'
+'{code} ignoré': '{code} ignored'
+'{count} refus, dont : {message}': '{count} refusals, including: {message}'
+? '{english} — {french}
+
+
+  Dans LightBurn : {lightburn}
+
+
+  Effet : {effect}
+
+
+  Source : {source}'
+: '{english} — {french}
+
+
+  In LightBurn: {lightburn}
+
+
+  Effect: {effect}
+
+
+  Source: {source}'
+'{folder} : dossier impossible à créer ({error})': '{folder}: cannot create the folder ({error})'
+'{label} : {elapsed} / {total} — reste {remaining} — {percent:.0f} %': '{label}: {elapsed} / {total} — {remaining} left — {percent:.0f} %'
+'{label} : {role}': '{label}: {role}'
+'{mark} {label} : {detail}': '{mark} {label}: {detail}'
+'{meaning} : décalage non nul, non simulé': '{meaning}: non-zero offset, not simulated'
+'{meaning} : {x} × {y} copies demandées, non simulées': '{meaning}: {x} × {y} copies requested, not simulated'
+'{name} : {licence} ({url})': '{name}: {licence} ({url})'
+'{name} : {value:.1f}': '{name}: {value:.1f}'
+'{name} : écart trop petit (au moins 0,1 d''un carré à l''autre)': '{name}: step too small (at least 0.1 from one square to the next)'
+'{name} copié en mémoire': '{name} copied to memory'
+'{name} refusé : {reason} ; le travail en cours reste chargé': '{name} refused: {reason}; the current job stays loaded'
+'{n} déplacement(s)': '{n} move(s)'
+'{n} élément(s)': '{n} item(s)'
+'{path} : fichier de {what} introuvable': '{path}: {what} file not found'
+'{path} : fichier introuvable': '{path}: file not found'
+'{path} : identifiant de fiche en double': '{path}: duplicate sheet id'
+'{path} : il faut une liste « materials »': '{path}: a “materials” list is required'
+'{path} : impossible de lire le {what} ({error})': '{path}: cannot read the {what} file ({error})'
+'{path} : journal de version {version}, version {expected} attendue': '{path}: log version {version}, version {expected} expected'
+'{path} : journal illisible ({error})': '{path}: log unreadable ({error})'
+'{path} : journal non écrit ({error})': '{path}: log not written ({error})'
+'{path} : la liste « materials » est vide': '{path}: the “materials” list is empty'
+'{path} : le fichier doit être enregistré en UTF-8': '{path}: the file must be saved in UTF-8'
+'{path} : matériau « {id} » décrit deux fois': '{path}: material “{id}” described twice'
+'{path} : une touche mène à deux fiches': '{path}: one key leads to two sheets'
+'{path} : YAML invalide ({error})': '{path}: invalid YAML ({error})'
+'{path} : {error}': '{path}: {error}'
+'{path} : « cards » doit être une liste non vide': '{path}: “cards” must be a non-empty list'
+'{path} est un dossier, pas un fichier': '{path} is a folder, not a file'
+'{path}, fiche n° {number}': '{path}, sheet no. {number}'
+'{result} : {settings}': '{result}: {settings}'
+'{result} : {settings}{spacing}': '{result}: {settings}{spacing}'
+'{source} : champ « {path} » doit valoir de 0 à 100 (lu : {value!r})': '{source}: field “{path}” must be from 0 to 100 (read: {value!r})'
+'{source} : champ « {path} » doit être supérieur à 0 (lu : {value})': '{source}: field “{path}” must be greater than 0 (read: {value})'
+'{source} : champ « {path} » doit être un nombre (lu : {value!r}){hint}': '{source}: field “{path}” must be a number (read: {value!r}){hint}'
+'{source} : champ « {path} » doit être un nombre fini (lu : {value})': '{source}: field “{path}” must be a finite number (read: {value})'
+'{source} : champ « {path} » doit être un texte non vide (lu : {value!r})': '{source}: field “{path}” must be a non-empty text (read: {value!r})'
+'{source} : champ « {path} » manquant': '{source}: field “{path}” missing'
+'{source} : champ(s) inconnu(s) : {fields}': '{source}: unknown field(s): {fields}'
+'{source} : la {label} ({speed:g} mm/s) dépasse la vitesse maximale des axes': '{source}: the {label} ({speed:g} mm/s) exceeds the maximum axis speed'
+'{source} : le fichier doit décrire un bloc de champs': '{source}: the file must describe a block of fields'
+'{source} : le fichier doit décrire un bloc de champs (clé: valeur)': '{source}: the file must describe a block of fields (key: value)'
+'{source} : origin « {origin} » inconnue ; choisir parmi {choices}': '{source}: unknown origin “{origin}”; choose from {choices}'
+'{source} : point de focale ({focal:g} mm) au-dessus de la course du lit ({bed:g} mm)': '{source}: focal point ({focal:g} mm) above the bed travel ({bed:g} mm)'
+'{source} : power_switches : « {key} » doit avoir un libellé en texte': '{source}: power_switches: “{key}” must have a text label'
+'{source} : profil vide': '{source}: empty profile'
+'{source} : raccourci « {shortcut} » donné deux fois ({first} et {second})': '{source}: shortcut “{shortcut}” given twice ({first} and {second})'
+'{source} : screen.{name} doit être un entier ≥ {low}': '{source}: screen.{name} must be an integer ≥ {low}'
+'{source} : state_labels : chaque intitulé doit être un texte': '{source}: state_labels: each label must be a text'
+'{source} : state_labels : état(s) manquant(s) : {missing}': '{source}: state_labels: missing state(s): {missing}'
+'{source} : touche « {key} » : action inconnue « {action} »': '{source}: key “{key}”: unknown action “{action}”'
+'{source} : touche « {key} » : forme inconnue « {shape} »': '{source}: key “{key}”: unknown shape “{shape}”'
+'{source} : touche « {key} » : place ({row}, {col}) déjà prise': '{source}: key “{key}”: place ({row}, {col}) already taken'
+'{source} : touche « {key} » : « {name} » doit s''écrire #rrggbb': '{source}: key “{key}”: “{name}” must be written #rrggbb'
+'{source} : touche « {key} » : « {name} » doit être un texte': '{source}: key “{key}”: “{name}” must be a text'
+'{source} : touche « {key} » décrite deux fois': '{source}: key “{key}” described twice'
+'{source} : touche « {key} » posée sur l''écran': '{source}: key “{key}” placed on the screen'
+'{source} : {count} calque(s)': '{source}: {count} layer(s)'
+'{source} : {name} : intitulé(s) manquant(s) : {missing}': '{source}: {name}: missing label(s): {missing}'
+'{source} : {name} : « {key} » doit être un texte non vide': '{source}: {name}: “{key}” must be a non-empty text'
+'{source} : {where} : champ(s) inconnu(s) : {fields}': '{source}: {where}: unknown field(s): {fields}'
+'{source} : {where} : champ(s) manquant(s) : {missing}': '{source}: {where}: missing field(s): {missing}'
+'{source} : {where} : chaque essai doit citer sa source': '{source}: {where}: each test must cite its source'
+'{source} : {where} : chaque essai doit être un bloc de champs': '{source}: {where}: each test must be a block of fields'
+'{source} : {where} : donner les deux seuils de gravure, ou aucun': '{source}: {where}: give both engraving thresholds, or none'
+'{source} : {where} : le seuil « brûle » doit dépasser le seuil « traverse »': '{source}: {where}: the “burns” threshold must exceed the “cuts through” threshold'
+'{source} : {where} : le seuil « gravure brûlée » doit dépasser « marqué »': '{source}: {where}: the “burnt engraving” threshold must exceed “marked”'
+? '{source} : {where} : un essai de gravure donne « interval_mm » et « engraved » (true ou false), sans « through » ni « burnt »'
+: '{source}: {where}: an engraving test gives “interval_mm” and “engraved” (true or false), without “through” or “burnt”'
+'{source} : {where} : « engraved » demande « interval_mm » (essai de gravure)': '{source}: {where}: “engraved” requires “interval_mm” (engraving test)'
+'{source} : {where} : « power_percent » doit valoir au plus 100': '{source}: {where}: “power_percent” must be at most 100'
+'{source} : {where} : « tests » doit être une liste d''essais': '{source}: {where}: “tests” must be a list of tests'
+'{source} : {where} : « {key} » doit valoir de 0 à 100 (lu : {value!r})': '{source}: {where}: “{key}” must be from 0 to 100 (read: {value!r})'
+'{source} : {where} : « {key} » doit valoir true ou false': '{source}: {where}: “{key}” must be true or false'
+'{source} : {where} : « {key} » doit être un nombre > 0 (lu : {value!r})': '{source}: {where}: “{key}” must be a number > 0 (read: {value!r})'
+'{source} : {where} : « {name} » doit être un entier ≥ 0': '{source}: {where}: “{name}” must be an integer ≥ 0'
+'{source} : {where} : « {name} » doit être un texte non vide': '{source}: {where}: “{name}” must be a non-empty text'
+'{source} : {where} doit être un bloc de champs': '{source}: {where} must be a block of fields'
+'{source} : {where}.{name} doit être un nombre (lu : {value!r}){hint}': '{source}: {where}.{name} must be a number (read: {value!r}){hint}'
+'{source} : {where}.{name} doit être un nombre fini > 0 (lu : {value})': '{source}: {where}.{name} must be a finite number > 0 (read: {value})'
+'{source} : « alerts » doit associer un code à un texte non vide': '{source}: “alerts” must map a code to a non-empty text'
+'{source} : « keys » doit être une liste de touches': '{source}: “keys” must be a list of keys'
+'{source} : « power_switches » doit être un bloc identifiant: libellé': '{source}: “power_switches” must be a block id: label'
+'{source} : « screen » doit donner row, col, rows et cols': '{source}: “screen” must give row, col, rows and cols'
+'{source} : « {field} » doit être un bloc de champs': '{source}: “{field}” must be a block of fields'
+'{source} : « {name} » doit être un bloc de champs': '{source}: “{name}” must be a block of fields'
+'{source} : « {name} » doit être un texte non vide': '{source}: “{name}” must be a non-empty text'
+? '{title}
+
+  Source : {source}'
+: '{title}
+
+  Source: {source}'
+'{title} (X±/Y± choix, Enter)': '{title} (X±/Y± choice, Enter)'
+'{title} : {points} / {total}': '{title}: {points} / {total}'
+'{verdict} : vous avez trouvé {value} mm ; le trait le plus fin est à {offset} mm : {meaning} {note}': '{verdict}: you found {value} mm; the thinnest line is at {offset} mm: {meaning} {note}'
+'{verdict} : vous avez trouvé {value} mm. {answer}': '{verdict}: you found {value} mm. {answer}'
+'{when} — {job}, calque {layer}, {material} : {settings}': '{when} — {job}, layer {layer}, {material}: {settings}'
+'{when} — {job}, {material} : {count} calques : {summary}': '{when} — {job}, {material}: {count} layers: {summary}'
+'{when} — {material}, ligne de {length:g} mm, cale de {rise:g} mm': '{when} — {material}, {length:g} mm line, {rise:g} mm shim'
+'{when} — {material}, {pieces} bandes de {piece:g} mm, {speed:g} mm/s, {power:.0f} %': '{when} — {material}, {pieces} strips of {piece:g} mm, {speed:g} mm/s, {power:.0f} %'
+'{when} — {title} : {points} / {total}': '{when} — {title}: {points} / {total}'
+'{where} : action « {name} » inconnue (voir LOGGED_ACTIONS)': '{where}: unknown action “{name}” (see LOGGED_ACTIONS)'
+'{where} : calque {layer}, {name} {old:g} remplacé par {value:g}': '{where}: layer {layer}, {name} {old:g} replaced by {value:g}'
+'{where} : clé(s) inconnue(s) : {keys}': '{where}: unknown key(s): {keys}'
+'{where} : coupe depuis une position inconnue, segment ignoré': '{where}: cut from an unknown position, segment ignored'
+'{where} : déplacement relatif sans position connue, ignoré': '{where}: relative move without a known position, ignored'
+'{where} : fait « {fact} » inconnu ; choisir parmi {facts}': '{where}: unknown fact “{fact}”; choose from {facts}'
+? '{where} : fait « {name} » inconnu (focus_done, emergency_stop, peripherals.<clé>, switches.<clé>, run.air, run.extraction_high)'
+: '{where}: unknown fact “{name}” (focus_done, emergency_stop, peripherals.<key>, switches.<key>, run.air, run.extraction_high)'
+'{where} : genre « {kind} » inconnu ; choisir parmi {kinds}': '{where}: unknown kind “{kind}”; choose from {kinds}'
+'{where} : id « {id} » : minuscules, chiffres et « _ »': '{where}: id “{id}”: lowercase letters, digits and “_”'
+'{where} : identifiant d''attendu en double': '{where}: duplicate expected item id'
+'{where} : identifiant d''étape en double': '{where}: duplicate step id'
+'{where} : inconnue ({reason}), ignorée : {raw}': '{where}: unknown ({reason}), ignored: {raw}'
+'{where} : la formation doit être une table (title, steps…)': '{where}: the training must be a table (title, steps…)'
+'{where} : la mission doit être une table (id, title…)': '{where}: the mission must be a table (id, title…)'
+'{where} : la vitesse doit être positive': '{where}: the speed must be positive'
+'{where} : le calque doit être un numéro (0, 1…)': '{where}: the layer must be a number (0, 1…)'
+'{where} : matériau « {value} » inconnu (connus : {known})': '{where}: unknown material “{value}” (known: {known})'
+'{where} : mode de calque {mode} inconnu, Line supposé': '{where}: layer mode {mode} unknown, Line assumed'
+'{where} : périphérique inconnu « {key} » (connus : {known})': '{where}: unknown peripheral “{key}” (known: {known})'
+'{where} : réglage avant tout calque, ignoré': '{where}: setting before any layer, ignored'
+'{where} : réglage « {name} » inconnu ({known})': '{where}: unknown setting “{name}” ({known})'
+'{where} : réglages attendus ({names})': '{where}: settings expected ({names})'
+'{where} : résultat « {value} » inconnu ({known})': '{where}: unknown result “{value}” ({known})'
+'{where} : touche répétée dans « keys »': '{where}: key repeated in “keys”'
+'{where} : tracé hors calque, calque 0 supposé': '{where}: path outside any layer, layer 0 assumed'
+'{where} : un attendu doit être une table (id, kind, points…)': '{where}: an expected item must be a table (id, kind, points…)'
+'{where} : un attendu « {kind} » demande « material »': '{where}: an expected item “{kind}” requires “material”'
+'{where} : une fiche doit être une table (id, english…)': '{where}: a sheet must be a table (id, english…)'
+'{where} : une étape doit être une table (id, text, done…)': '{where}: a step must be a table (id, text, done…)'
+'{where} : valeur « {value} » : écrire on ou off': '{where}: value “{value}”: write on or off'
+'{where} : {count} commande(s) après la fin de fichier, ignorée(s)': '{where}: {count} command(s) after the end of file, ignored'
+'{where} : {name} doit être entre 0 et 100 %': '{where}: {name} must be between 0 and 100 %'
+'{where} : {warning}': '{where}: {warning}'
+'{where} : « action » manquant': '{where}: “action” missing'
+'{where} : « actions » doit être une liste': '{where}: “actions” must be a list'
+'{where} : « actions » doit être une liste non vide': '{where}: “actions” must be a non-empty list'
+'{where} : « after » ne sert qu''au genre « never »': '{where}: “after” is only used with the “never” kind'
+'{where} : « chiller_fault_s » demande « job »': '{where}: “chiller_fault_s” requires “job”'
+'{where} : « chiller_fault_s » doit être positif': '{where}: “chiller_fault_s” must be positive'
+'{where} : « done » doit contenir « action » ou « fact »': '{where}: “done” must contain “action” or “fact”'
+'{where} : « expected » doit être une liste non vide': '{where}: “expected” must be a non-empty list'
+'{where} : « homed » demande « power: on »': '{where}: “homed” requires “power: on”'
+'{where} : « homed » doit valoir true ou false': '{where}: “homed” must be true or false'
+'{where} : « job » demande « power: on »': '{where}: “job” requires “power: on”'
+'{where} : « job » doit être un nom de fichier (texte)': '{where}: “job” must be a file name (text)'
+'{where} : « keys » doit être une liste de touches': '{where}: “keys” must be a list of keys'
+'{where} : « layer » doit être un numéro de calque': '{where}: “layer” must be a layer number'
+'{where} : « min » ou « max » manquant': '{where}: “min” or “max” missing'
+'{where} : « name » manquant': '{where}: “name” missing'
+'{where} : « peripherals » doit être une table': '{where}: “peripherals” must be a table'
+'{where} : « points » doit être un entier positif': '{where}: “points” must be a positive integer'
+'{where} : « power: on » avec l''arrêt d''urgence enfoncé est impossible': '{where}: “power: on” with the emergency stop pressed is not possible'
+'{where} : « power: on » avec « switches: off » est impossible (un interrupteur sur off coupe tout)': '{where}: “power: on” with “switches: off” is not possible (a switch set to off cuts everything)'
+'{where} : « settings » demande « job »': '{where}: “settings” requires “job”'
+'{where} : « settings » doit être une table (calque → réglages)': '{where}: “settings” must be a table (layer → settings)'
+'{where} : « sheet_size » demande « material »': '{where}: “sheet_size” requires “material”'
+'{where} : « start » doit être une table': '{where}: “start” must be a table'
+'{where} : « start_from » : seule « user_origin » est permise': '{where}: “start_from”: only “user_origin” is allowed'
+'{where} : « start_from » demande « job »': '{where}: “start_from” requires “job”'
+'{where} : « steps » doit être une liste non vide': '{where}: “steps” must be a non-empty list'
+'{where} : « target » doit être une liste de noms': '{where}: “target” must be a list of names'
+'{where} : « value » doit valoir true ou false': '{where}: “value” must be true or false'
+'{where} : « value » manquant': '{where}: “value” missing'
+'{where} : « Work Mode » sans choix de calque, ignoré': '{where}: “Work Mode” without a layer choice, ignored'
+'{where} : « {key} » doit être [x, y] (mm)': '{where}: “{key}” must be [x, y] (mm)'
+'{where} : « {key} » doit être un texte non vide': '{where}: “{key}” must be a non-empty text'
+'{where} : « {key} » manquant ou vide': '{where}: “{key}” missing or empty'
+'{where} : « {value} » doit être un nombre': '{where}: “{value}” must be a number'
+'{where} : état « {value} » inconnu': '{where}: unknown state “{value}”'
+'{where}, attendu n° {number}': '{where}, expected item no. {number}'
+'{where}, essai n° {number}': '{where}, test no. {number}'
+'{where}, start : travail « {job} » inconnu (témoins et projets : {known})': '{where}, start: unknown job “{job}” (samples and projects: {known})'
+'{where}, étape n° {number}': '{where}, step no. {number}'
+'« Cadrer » de LightBurn : alarme, {alarm}': 'LightBurn “Frame”: alarm, {alarm}'
+'« Cadrer » de LightBurn refusé : {refusal}': 'LightBurn “Frame” refused: {refusal}'
+'« Delete » : Enter (Ok) ou Esc (Exit)': '“Delete”: Enter (Ok) or Esc (Exit)'
+'« Delete » : la mémoire est vide': '“Delete”: memory is empty'
+'« Delete » impossible : le fichier n° {number} est en cours d''exécution': '“Delete” not possible: file no. {number} is running'
+'« Démarrer » de LightBurn : travail chargé, mais refusé : {refusal}': 'LightBurn “Start”: job loaded, but refused: {refusal}'
+'« Enter » impossible : rien à valider (machine {state})': '“Enter” not possible: nothing to confirm (machine {state})'
+'« Esc » : rien à arrêter ni à fermer (machine {state})': '“Esc”: nothing to stop or close (machine {state})'
+'« Frame » impossible : aucun tracé à cadrer': '“Frame” not possible: nothing to frame'
+'« Frame » impossible : aucun travail chargé': '“Frame” not possible: no job loaded'
+'« Laser » impossible : faites d''abord Reset puis Enter': '“Laser” not possible: press Reset then Enter first'
+'« Laser » impossible : puissance {power:g} %': '“Laser” not possible: power {power:g} %'
+'« Laser » impossible : refroidisseur éteint (supposé)': '“Laser” not possible: chiller off (assumed)'
+« Min power » au-dessus de « Max power » (refusé, supposé): “Min Power” above “Max Power” (refused, assumed)
+'« Pas traversé » dans « Contrôle et matériau » est normal : c''est une gravure.': '“Not cut through” in “Checks and material” is normal: this is an engraving.'
+'« Start » impossible : aucun travail chargé': '“Start” not possible: no job loaded'
+'« Start » impossible : le travail ne contient aucun tracé': '“Start” not possible: the job has no paths'
+'« Start » impossible : {alert} (refroidisseur éteint)': '“Start” not possible: {alert} (chiller off)'
+'« Start » impossible : {error}': '“Start” not possible: {error}'
+« Work Mode » en fin de fichier, sans choix de calque, ignoré: “Work Mode” at the end of the file, without a layer choice, ignored
+'« {action} » impossible : capot ouvert ; le fermer avant de tirer ou de découper (sécurité)': '“{action}” not possible: lid open; close it before firing or cutting (safety)'
+'« {action} » impossible : machine {state}': '“{action}” not possible: machine {state}'
+'« {action} » impossible : menu ouvert, faites Enter ou Esc': '“{action}” not possible: menu open, press Enter or Esc'
+? '« {action} » impossible : travail en « Current Position » et position de la tête inconnue ; faire d''abord la prise de référence'
+: '“{action}” not possible: job in “Current Position” and head position unknown; do the homing first'
+'« {action} » impossible : travail en « User Origin » ; poser d''abord l''origine avec la touche Origin': '“{action}” not possible: job in “User Origin”; set the origin first with the Origin key'
+'« {axes} Axis Reset » impossible : position de la tête inconnue, choisir « XY Axis Reset »': '“{axes} Axis Reset” not possible: head position unknown, choose “XY Axis Reset”'
+'« {label} » de LightBurn refusé : {refusal}': 'LightBurn “{label}” refused: {refusal}'
+« {name} »: “{name}”
+'« {name} » : non simulé pour l''instant': '“{name}”: not simulated yet'
+'« {title} » : au-dessus de Max Power (refusé, supposé)': '“{title}”: above Max Power (refused, assumed)'
+'« {title} » : seulement au repos (machine {state})': '“{title}”: only at rest (machine {state})'
+'« {title} » : sous Min Power (refusé, supposé)': '“{title}”: below Min Power (refused, assumed)'
+'« {title} » : valeur « {text} » illisible': '“{title}”: value “{text}” unreadable'
+'« {title} » : {value} {unit} refusé (de {low} à {high} {unit})': '“{title}”: {value} {unit} refused (from {low} to {high} {unit})'
+'« {title} » : {value} {unit} refusé ({limits})': '“{title}”: {value} {unit} refused ({limits})'
+À &propos du simulateur…: '&About the simulator…'
+à peine marqué: barely marked
+À propos du simulateur: About the simulator
+Écart: Offset
+Écart de mise au point: Focus offset
+écriture d'une case mémoire du contrôleur (rdjob.py:1114): write to a controller memory address (rdjob.py:1114)
+'énergie trop faible : vitesse plus lente ou puissance plus forte, puis redécouper.': 'energy too low: slower speed or higher power, then cut again.'
+épaisseur positive: thickness must be positive
+'Étape {number} / {count} : {text}': 'Step {number} / {count}: {text}'
+'état final : {state}': 'final state: {state}'
+'• {title} : {points} / {total}': '• {title}: {points} / {total}'
+… et {count} autre(s) avertissement(s): … and {count} more warning(s)
+… et {rest} autre(s): … and {rest} more
