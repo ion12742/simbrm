@@ -88,6 +88,7 @@ notes: [docs/RUIDA_PROTOCOL.md](docs/RUIDA_PROTOCOL.md). How to contribute:
   missions are left out.
 - The simulator does not replace the hands-on training on the real machine.
 - Things that did not work, and what to do instead: [docs/PITFALLS.md](docs/PITFALLS.md).
+- Step-by-step user guide with screenshots: [docs/en/GUIDE.md](docs/en/GUIDE.md) (French: [docs/GUIDE.md](docs/GUIDE.md)).
 
 ## License
 

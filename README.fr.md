@@ -90,6 +90,7 @@ Organisation du code et chemin des données : [docs/ARCHITECTURE.md](docs/ARCHIT
   sans eux, ces missions sont retirées.
 - Le simulateur ne remplace pas la formation pratique sur la vraie machine.
 - Ce qui n'a pas marché, et quoi faire à la place : [docs/PITFALLS.fr.md](docs/PITFALLS.fr.md).
+- Guide d'utilisation pas à pas, avec captures : [docs/GUIDE.md](docs/GUIDE.md) (anglais : [docs/en/GUIDE.md](docs/en/GUIDE.md)).
 
 ## Licence
 
